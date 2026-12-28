@@ -1,0 +1,42 @@
+/** The related-page links, so a page only has to name the ones it wants. */
+const PAGES = {
+  rates: {
+    label: 'Room rates',
+    href: '/rates',
+    note: 'All six stays, with GST and breakfast',
+  },
+  honeymoon: {
+    label: 'Honeymoon',
+    href: '/honeymoon',
+    note: 'Two-night totals and what to arrange',
+  },
+  couples: {
+    label: 'Couples and house rules',
+    href: '/couples-policy-faq',
+    note: 'Check-in, ID, meals and cancellation',
+  },
+  location: {
+    label: 'How to reach us',
+    href: '/location',
+    note: 'Routes from the airport and nearby cities',
+  },
+  nearby: {
+    label: 'What is nearby',
+    href: '/near/edakkal-ambalavayal-vaduvanchal',
+    note: 'Edakkal Caves, Ambalavayal and waterfalls',
+  },
+  pool: {
+    label: 'The infinity pool',
+    href: '/infinity-pool',
+    note: 'Shared by all staying guests',
+  },
+  reviews: {
+    label: 'Guest reviews',
+    href: '/reviews',
+    note: 'What guests say, and where to read more',
+  },
+} as const;
+
+export function pageLinks(...keys: (keyof typeof PAGES)[]) {
+  return keys.map(key => PAGES[key]);
+}
