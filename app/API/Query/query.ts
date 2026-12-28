@@ -128,57 +128,6 @@ export const aboutContentQuery = {
   },
 };
 
-export const homeMetaDataQuery = {
-  query: `
-  query MetadataCollection($where: MetadataFilter) {
-  metadataCollection(where: $where) {
-      items {
-        title
-        description
-      }
-    }
-  }`,
-  variables: {
-    where: {
-      slug: 'homepage',
-    },
-  },
-};
-
-export const aboutMetaDataQuery = {
-  query: `
- query MetadataCollection($where: MetadataFilter) {
-  metadataCollection(where: $where) {
-      items {
-        title
-        description
-      }
-    }
-  }`,
-  variables: {
-    where: {
-      slug: 'aboutpage',
-    },
-  },
-};
-
-export const policyMetaDataQuery = {
-  query: `
- query MetadataCollection($where: MetadataFilter) {
-  metadataCollection(where: $where) {
-      items {
-        title
-        description
-      }
-    }
-  }`,
-  variables: {
-    where: {
-      slug: 'policypage',
-    },
-  },
-};
-
 export const policyContentQuery = {
   query: `
   query PolicypageCollection($where: PolicypageFilter) {
@@ -220,23 +169,6 @@ const BLOG_POST_CARD_FIELDS = `
     height
   }
 `;
-
-export const blogMetaDataQuery = {
-  query: `
- query MetadataCollection($where: MetadataFilter) {
-  metadataCollection(where: $where) {
-      items {
-        title
-        description
-      }
-    }
-  }`,
-  variables: {
-    where: {
-      slug: 'blogpage',
-    },
-  },
-};
 
 export const blogListQuery = (limit: number, skip: number) => ({
   query: `

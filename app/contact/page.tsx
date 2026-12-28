@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 
 import { contactWordmark } from './content';
 import { buildMetadata } from '../lib/metadata';
+import JsonLd from '../components/JsonLd';
+import { PAGE_SEO } from '../lib/pageSeo';
+import { breadcrumbNode, pageNode, resortNode } from '../lib/schema';
 import ContactForm from './components/ContactForm';
 import ContactDetails from './components/ContactDetails';
 
@@ -14,12 +17,7 @@ import ContactDetails from './components/ContactDetails';
  * to set — this is a static page.
  */
 
-export const metadata: Metadata = buildMetadata({
-  path: '/contact',
-  title: 'Contact | Chembarathi Wayanad',
-  description:
-    'Get in touch with Chembarathi Wayanad. Send us a message on WhatsApp about availability, tariffs, or anything you would like to arrange before you arrive.',
-});
+export const metadata: Metadata = buildMetadata(PAGE_SEO.contact);
 
 export default function ContactPage() {
   return (
@@ -47,6 +45,18 @@ export default function ContactPage() {
        top was: this row is meant to sit on the bottom edge of the screen, and
        the section default of 96px held it well clear of it. */
     <div className="section-wrapper flex min-h-screen flex-col justify-between gap-(--spacing-padding-16x) pt-[89px]! pb-(--spacing-padding-10x)! xs:!gap-(--spacing-padding-10x)">
+      <JsonLd
+        graph={[
+          resortNode,
+          pageNode({
+            path: PAGE_SEO.contact.path,
+            name: PAGE_SEO.contact.title,
+            description: PAGE_SEO.contact.description,
+            type: 'ContactPage',
+          }),
+          breadcrumbNode(PAGE_SEO.contact.path, 'Contact'),
+        ]}
+      />
       {/* Ordered second below `md`, so a phone leads with the wordmark and
             the form rather than with three lines of small print. */}
       <ContactDetails />

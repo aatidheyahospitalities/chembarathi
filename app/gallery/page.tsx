@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 
 import SectionHeading from '../components/SectionHeading';
 import { buildMetadata } from '../lib/metadata';
+import JsonLd from '../components/JsonLd';
+import { PAGE_SEO } from '../lib/pageSeo';
+import { breadcrumbNode, pageNode, resortRef } from '../lib/schema';
 import MasonryGallery from '../components/gallery/MasonryGallery';
 import { applyDevRepeat } from '../lib/gallery/devRepeat';
 import { discoverGalleryImages } from '../lib/gallery/discoverGalleryImages';
@@ -14,12 +17,7 @@ import { discoverGalleryImages } from '../lib/gallery/discoverGalleryImages';
  */
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = buildMetadata({
-  path: '/gallery',
-  title: 'Gallery | Chembarathi Wayanad',
-  description:
-    'A visual tour of Chembarathi Wayanad — our suites, cottages, and the forest that surrounds them.',
-});
+export const metadata: Metadata = buildMetadata(PAGE_SEO.gallery);
 
 const GALLERY_EYEBROW = 'Gallery';
 const GALLERY_TITLE = 'Moments at Chembarathi';
@@ -48,6 +46,18 @@ export default async function GalleryPage() {
     // on the wrapper it overrides its `padding-block` and leaves less clearance
     // than the fixed header is tall. Same arrangement as the blog listing.
     <main className="pt-20!">
+      <JsonLd
+        graph={[
+          resortRef,
+          pageNode({
+            path: PAGE_SEO.gallery.path,
+            name: PAGE_SEO.gallery.title,
+            description: PAGE_SEO.gallery.description,
+            type: 'ImageGallery',
+          }),
+          breadcrumbNode(PAGE_SEO.gallery.path, 'Gallery'),
+        ]}
+      />
       <div className="section-wrapper">
         <SectionHeading
           as="h1"
