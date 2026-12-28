@@ -7,7 +7,7 @@ import { BLOG_BASE_URL } from './utils';
 import { buildMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import { PAGE_SEO } from '../lib/pageSeo';
-import { breadcrumbNode, RESORT_ID, resortRef } from '../lib/schema';
+import { breadcrumbNode, RESORT_ID, resortNode } from '../lib/schema';
 
 export const revalidate = 600;
 
@@ -42,7 +42,11 @@ export default async function BlogPage() {
   return (
     <main className="pt-20!">
       <JsonLd
-        graph={[resortRef, blog, breadcrumbNode(PAGE_SEO.blog.path, 'Journal')]}
+        graph={[
+          resortNode,
+          blog,
+          breadcrumbNode(PAGE_SEO.blog.path, 'Journal'),
+        ]}
       />
 
       <div className="section-wrapper">

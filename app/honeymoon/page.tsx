@@ -13,12 +13,12 @@ import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
 import { RATES_CHECKED, STAYS, rupees, withGst } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortRef } from '@/app/lib/schema';
+import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
 
 const PATH = '/honeymoon';
-const TITLE = 'Wayanad Honeymoon Package with Price | Chembarathi';
+const TITLE = 'Wayanad Honeymoon Package: Two-Night Price | Chembarathi';
 const DESCRIPTION =
-  'Plan a two-night honeymoon in Wayanad. See the full price with GST for each room, add a candlelight dinner, and get a simple plan for both days.';
+  'Plan a two-night honeymoon in Wayanad. See the total price with GST and breakfast for each room, what costs extra, and a simple plan for both days.';
 const IMAGE = '/pages/infinity-pool-valley.jpg';
 
 export const metadata: Metadata = buildMetadata({
@@ -44,7 +44,7 @@ const twoNights = (rate: number) => rupees(withGst(rate) * NIGHTS);
 const faq = toFaq([
   [
     'What does a two-night honeymoon cost?',
-    `Two nights with breakfast come to ${twoNights(STAYS.villa.rate)} in the Private Pool Villa and ${twoNights(STAYS.suite.rate)} in the Honeymoon Suite with Jacuzzi, including GST. Premium Cottages start at ${twoNights(STAYS.mountain.rate)}. Rates checked on ${RATES_CHECKED}.`,
+    `Two nights with breakfast come to ${twoNights(STAYS.villa.rate)} in the Private Pool Villa and ${twoNights(STAYS.suite.rate)} in the Honeymoon Suite with Jacuzzi, including GST. A Premium Cottage with Mountain View is ${twoNights(STAYS.mountain.rate)}. Rates checked on ${RATES_CHECKED}.`,
   ],
   [
     'What is included?',
@@ -56,7 +56,7 @@ const faq = toFaq([
   ],
   [
     'Can you arrange a candlelight dinner or room decoration?',
-    'Message us on WhatsApp with your dates and what you have in mind. We will tell you what is possible on that day and the cost before you confirm anything.',
+    'Guests have had candlelight dinners here. Message us on WhatsApp with your date and we will confirm it and tell you the cost. The same goes for decoration.',
   ],
   [
     'How many days do we need?',
@@ -75,7 +75,7 @@ export default function HoneymoonPage() {
     <div>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PATH,
             name: TITLE,
@@ -90,14 +90,14 @@ export default function HoneymoonPage() {
         eyebrow="For the two of you"
         title="Honeymoon Package in Wayanad"
         description="Choose your room and your nights. We will help with the rest."
-        image="/gallery/masonry/10.jpg"
+        image="/cottages/deluxe-cottage-lawn-view.jpg"
         topic="a honeymoon stay"
       />
 
       <Section
         eyebrow="Price"
-        title="Two nights, all in"
-        description={`A two-night honeymoon at Chembarathi in Vaduvanchal, Wayanad, starts at ${twoNights(STAYS.mountain.rate)} for a couple, including GST and breakfast. The Private Pool Villa is ${twoNights(STAYS.villa.rate)} and the Honeymoon Suite with Jacuzzi is ${twoNights(STAYS.suite.rate)}.`}
+        title="Price for two nights"
+        description={`A two-night honeymoon at Chembarathi in Vaduvanchal, Wayanad, in a Premium Cottage costs ${twoNights(STAYS.mountain.rate)} for a couple, including GST and breakfast. The Private Pool Villa is ${twoNights(STAYS.villa.rate)} and the Honeymoon Suite with Jacuzzi is ${twoNights(STAYS.suite.rate)}.`}
       >
         <DataTable
           caption="Two-night honeymoon prices by room"
@@ -122,24 +122,23 @@ export default function HoneymoonPage() {
       <PanelGroup>
         <SplitPanel
           tag="Day one"
-          title="Arrive, and do very little"
+          title="Check in and see the pool"
           image={IMAGE}
           alt="Infinity pool with the forested valley and mountain behind it"
           portrait
         >
           <p>
             Check-in is from 2 PM. Have a late lunch if you ordered ahead, then
-            take the path down to the infinity pool while there is still light
-            on the valley.
+            see the infinity pool while there is still light on the valley.
           </p>
           <p>Dinner runs from 8:30 to 10 PM.</p>
         </SplitPanel>
 
         <SplitPanel
           tag="Day two"
-          title="One outing, one long evening"
+          title="Edakkal, or a day in"
           image="/pages/waterfall-in-forest.jpg"
-          alt="Thin waterfall running down a forested hillside, seen from above"
+          alt="Stream falling down the forested hillside near Chembarathi"
           reversed
           portrait
         >
@@ -155,8 +154,8 @@ export default function HoneymoonPage() {
             is closed on Mondays.
           </p>
           <p>
-            Be back by late afternoon. If you asked for a candlelight dinner,
-            this is the night for it.
+            Be back by late afternoon. If you have arranged a special dinner
+            with us, this is a good night for it.
           </p>
         </SplitPanel>
       </PanelGroup>
@@ -164,7 +163,7 @@ export default function HoneymoonPage() {
       <Section
         eyebrow="Timing"
         title="When to come"
-        description="December to February is dry, with cool nights and clear mornings. It is also the busiest time, so book early. March to May is warmer and good for the pool. June to September brings the monsoon: the forest is at its greenest, but outdoor plans can change with the weather."
+        description="December and January are the cool months, and Christmas and New Year fill first. March to May is warmer. June to September is the monsoon, when outdoor plans can change with the weather."
       />
 
       <FaqList title="Honeymoon Questions" faq={faq} name="honeymoon-faq" />

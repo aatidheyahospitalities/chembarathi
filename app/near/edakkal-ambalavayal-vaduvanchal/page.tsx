@@ -12,8 +12,8 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import { LOWEST_RATE, rupees } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortRef } from '@/app/lib/schema';
+import { HIGHEST_RATE, LOWEST_RATE, rupees } from '@/app/lib/resort';
+import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
 
 const PATH = '/near/edakkal-ambalavayal-vaduvanchal';
 const TITLE = 'Resort near Edakkal Caves and Ambalavayal | Chembarathi';
@@ -30,58 +30,28 @@ export const metadata: Metadata = buildMetadata({
 });
 
 /**
- * "Resort" distances are the ones the resort publishes with its booking
- * engine. "Town" distances are by road from Vaduvanchal town.
+ * Place, distance from the resort (as published with the booking engine),
+ * distance by road from Vaduvanchal town, and what to know first.
  */
 const PLACES = [
   [
-    'Neelimala Viewpoint',
-    '10 km from the resort',
-    'Views of the valley and waterfall',
-    'Ask us if the path is open',
-  ],
-  [
-    'Kanthanpara Waterfalls',
-    '11 km from the resort',
-    'A gentle waterfall, short walk',
-    'Best from June to December',
-  ],
-  [
-    'Heritage Museum, Ambalavayal',
-    '15 km from the resort',
-    'Stone tools, sculpture and local history',
-    'Easy to pair with Edakkal',
-  ],
-  [
     'Edakkal Caves',
-    '18 km from the resort',
-    'Rock carvings, reached by a steep climb',
+    '18 km',
+    '13 km',
     'Closed on Mondays. 1,920 visitors a day',
   ],
-  [
-    'Phantom Rock',
-    '14 km from town',
-    'Rock formation and viewpoint',
-    'Go early or near sunset',
-  ],
-  [
-    'Karapuzha Dam',
-    '16 km from town',
-    'Lake, gardens and rides',
-    'Open 9 AM to 6 PM',
-  ],
-  [
-    'Soochipara Falls',
-    '25 km from town',
-    'Large waterfall, longer walk down',
-    'Open 8 AM to 5 PM. 500 visitors a day',
-  ],
+  ['Heritage Museum, Ambalavayal', '15 km', '9 km', 'On the way to Edakkal'],
+  ['Neelimala Viewpoint', '10 km', '', 'Ask us if the path is open'],
+  ['Kanthanpara Waterfalls', '11 km', '', 'May close after heavy rain'],
+  ['Phantom Rock', '', '14 km', 'Rock formation and viewpoint'],
+  ['Karapuzha Dam', '', '16 km', 'Open 9 AM to 6 PM'],
+  ['Soochipara Falls', '', '25 km', 'Open 8 AM to 5 PM. 500 visitors a day'],
 ];
 
 const faq = toFaq([
   [
     'How far is Chembarathi from Edakkal Caves?',
-    'About 18 km by road. Tickets are sold at the caves, and only 1,920 people are allowed in each day, so go in the morning.',
+    'About 18 km. Tickets are sold at the caves, and only 1,920 people are allowed in each day, so go in the morning.',
   ],
   [
     'Is Edakkal Caves open every day?',
@@ -93,7 +63,7 @@ const faq = toFaq([
   ],
   [
     'What is there to see in Ambalavayal?',
-    'The Heritage Museum, and the agricultural research station, which holds the Pooppoli flower show around the New Year. The present show runs from 29 December 2026 to 17 January 2027.',
+    'The Heritage Museum, and the agricultural research station, which holds the Pooppoli flower show around the New Year. Check the dates for the year you travel.',
   ],
   [
     'How far is Soochipara Falls?',
@@ -108,7 +78,7 @@ export default function NearbyPage() {
     <div>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PATH,
             name: TITLE,
@@ -131,40 +101,44 @@ export default function NearbyPage() {
       <PageHero
         eyebrow="South-eastern Wayanad"
         title="A Resort near Edakkal Caves and Ambalavayal"
-        description="Caves, viewpoints and waterfalls by day. A quiet hillside by evening."
-        image="/og-image.jpg"
+        description="A boutique resort in Vaduvanchal, 18 km from the caves."
+        image="/gallery/masonry/9.jpg"
         topic="staying near Edakkal and Ambalavayal"
       />
 
       <Section
         eyebrow="Distances"
         title="What is close to us"
-        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad, about 18 km from Edakkal Caves and 15 km from the Heritage Museum in Ambalavayal. Rooms start at ${rupees(LOWEST_RATE)} a night plus GST, with breakfast.`}
+        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad, about 18 km from Edakkal Caves and 15 km from the Heritage Museum in Ambalavayal. Rooms cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST, with breakfast.`}
       >
         <DataTable
           caption="Places near Chembarathi Wayanad"
-          head={['Place', 'Distance', 'What it is', 'Before you go']}
+          head={[
+            'Place',
+            'From the resort',
+            'From Vaduvanchal town',
+            'Before you go',
+          ]}
           rows={PLACES}
-          note="Town means Vaduvanchal town. Opening hours and visitor limits were checked in December 2026 and can change with the weather, so ask us in the morning before you leave."
+          note="The town is a few kilometres from us, so allow a little more from the resort. Opening hours and visitor limits were checked in December 2026 and can change with the weather, so ask us in the morning before you leave."
         />
       </Section>
 
       <PanelGroup>
         <SplitPanel
           tag="A day out"
-          title="Edakkal, Ambalavayal and back for tea"
+          title="Edakkal and Ambalavayal"
           image="/pages/cottage-stone-path.jpg"
           alt="Stone path leading back to a timber cottage in the forest"
           portrait
         >
           <p>
-            Have breakfast at 8:30 and drive to Edakkal Caves. The climb is
-            steep in parts, so wear shoes with grip and carry water.
+            Have breakfast at 8:30 and drive to Edakkal Caves. You climb to
+            reach the carvings, so wear shoes with grip and carry water.
           </p>
           <p>
-            On the way back, stop at the Heritage Museum in Ambalavayal and then
-            at Phantom Rock if the sky is clear. Snacks are served here from 4
-            to 6:30 PM.
+            On the way back, stop at the Heritage Museum in Ambalavayal. Snacks
+            are served here from 4 to 6:30 PM.
           </p>
         </SplitPanel>
 
@@ -172,13 +146,13 @@ export default function NearbyPage() {
           tag="A shorter outing"
           title="Vaduvanchal and its waterfalls"
           image="/pages/waterfall-in-forest.jpg"
-          alt="Thin waterfall running down a forested hillside, seen from above"
+          alt="Stream falling down the forested hillside near Chembarathi"
           reversed
           portrait
         >
           <p>
-            Kanthanpara is the easy choice when you only want a couple of hours
-            out. It is close, and the walk is short.
+            Kanthanpara Waterfalls is 11 km from us, which makes it the nearest
+            waterfall on this list.
           </p>
           <p>
             Paths and falls may shut after heavy rain or by order of the Forest

@@ -70,7 +70,7 @@ export const STAYS: Record<StayKey, Stay> = {
     maxGuests: 3,
     image: '/cottages/honeymoon-suite-jacuzzi.jpg',
     imageAlt:
-      'Four-poster bed in the Honeymoon Suite, with trees outside the glass doors',
+      'Four-poster bed in the Honeymoon Suite, beside glass doors to the deck',
     path: '/stay/honeymoon-suite-jacuzzi',
   },
   poolMountain: {
@@ -107,8 +107,8 @@ export const STAYS: Record<StayKey, Stay> = {
     name: 'Deluxe Cottage with Lawn View',
     rate: 8000,
     maxGuests: 3,
-    image: '/cottages/deluxe-cottage-lawn-view.jpg',
-    imageAlt: 'Cottage bedroom with a private balcony and two chairs',
+    image: '/pages/forest-steps.jpg',
+    imageAlt: 'Stone steps beside the lawn at Chembarathi',
     path: `${COTTAGES}#lawn-view`,
   },
 };

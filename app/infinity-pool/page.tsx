@@ -13,7 +13,7 @@ import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
 import { STAYS, rupees } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortRef } from '@/app/lib/schema';
+import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
 
 const PATH = '/infinity-pool';
 const TITLE = 'Infinity Pool Resort in Wayanad | Chembarathi';
@@ -34,11 +34,11 @@ const faq = toFaq([
   ],
   [
     'Which room has a view of the pool?',
-    `The Premium Cottage with Pool & Mountain View, from ${rupees(STAYS.poolMountain.rate)} a night plus GST.`,
+    `The Premium Cottage with Pool & Mountain View, at ${rupees(STAYS.poolMountain.rate)} a night plus GST.`,
   ],
   [
     'Is there a room with its own pool?',
-    `Yes, the Private Pool Villa, from ${rupees(STAYS.villa.rate)} a night plus GST. Its pool is used only by the guests in the villa.`,
+    `Yes, the Private Pool Villa, at ${rupees(STAYS.villa.rate)} a night plus GST. Its pool is used only by the guests in the villa.`,
   ],
   [
     'Can children use the pool?',
@@ -55,7 +55,7 @@ export default function InfinityPoolPage() {
     <div>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PATH,
             name: TITLE,
@@ -69,14 +69,14 @@ export default function InfinityPoolPage() {
       <PageHero
         eyebrow="Vaduvanchal, Wayanad"
         title="Infinity Pool Resort in Wayanad"
-        description="The water ends where the valley begins."
+        description="A shared pool facing a forested valley, open to everyone staying with us."
         image="/gallery/masonry/10.jpg"
         topic="the infinity pool and the rooms near it"
       />
 
       <Section
-        eyebrow="At a glance"
-        title="One pool, one big view"
+        eyebrow="Facts"
+        title="About the pool"
         description="Chembarathi is a boutique resort in Vaduvanchal, Wayanad, with an infinity pool shared by all staying guests. It curves out over the hillside and looks across a forested valley to the mountain. The Private Pool Villa has a separate pool of its own."
       >
         <FactsTable
@@ -97,30 +97,29 @@ export default function InfinityPoolPage() {
 
       <PanelGroup>
         <SplitPanel
-          tag="Morning"
-          title="Still water, moving mist"
+          tag="Early"
+          title="The pool in the morning"
           image="/pages/infinity-pool-sky.jpg"
-          alt="Infinity pool reflecting the sky and trees on a misty morning"
+          alt="Infinity pool reflecting the sky and trees under a pale sky"
           portrait
         >
           <p>
-            Early in the day the surface is flat and the trees sit upside down
-            in it. When mist fills the valley, the edge of the pool disappears.
+            Early in the day the water is still and reflects the trees and sky.
+            On misty mornings it is hard to see where the pool stops.
           </p>
-          <p>This is the best hour for photographs.</p>
+          <p>It is a good time for photographs.</p>
         </SplitPanel>
 
         <SplitPanel
-          tag="From above"
-          title="Tucked into the trees"
+          tag="The setting"
+          title="Seen from above"
           image="/gallery/masonry/8.jpg"
           alt="Infinity pool and timber deck surrounded by forest, seen from above"
           reversed
         >
           <p>
-            The pool sits below the cottages on a shelf in the hillside, with a
-            timber deck along one side. There is nothing in front of it but
-            forest.
+            From the air you can see the pool, a smaller pool beside it, and the
+            timber deck along one side, with forest all around.
           </p>
           <p>
             Couples who want to swim without company should look at the{' '}

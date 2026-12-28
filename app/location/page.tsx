@@ -57,10 +57,6 @@ const faq = toFaq([
     'No. The forest road is closed to general traffic at night, so plan to reach it in daylight. Check the current gate hours before you leave.',
   ],
   [
-    'Can we avoid Thamarassery Ghat?',
-    'From Malappuram, Thrissur and Kochi, maps often send you through Nilambur and Nadukani and not the ghat. That road passes through the Nilgiris in Tamil Nadu, so check first if an e-pass is needed.',
-  ],
-  [
     'Do you arrange a pickup?',
     'Yes, ask us when you book. Tell us where you are arriving and at what time, and we will confirm the car and the cost.',
   ],
@@ -107,7 +103,11 @@ export default function LocationPage() {
             ],
             [
               'Phone and WhatsApp',
-              <a key="phone" href={RESORT.phoneHref}>
+              <a
+                key="phone"
+                href={RESORT.phoneHref}
+                className="underline! underline-offset-4"
+              >
                 {RESORT.phoneDisplay}
               </a>,
             ],
@@ -131,7 +131,7 @@ export default function LocationPage() {
       <Section
         eyebrow="By road"
         title="Distances and drive times"
-        description="Distances are to Vaduvanchal town, by the usual road. Times allow for a stop and normal traffic. Add more on weekends and public holidays."
+        description="Distances are to Vaduvanchal town, by the usual road. Times are our estimate with a stop and normal traffic. Add more on weekends and public holidays."
       >
         <DataTable
           caption="Distance and drive time to Vaduvanchal"
@@ -170,7 +170,10 @@ export default function LocationPage() {
           <p>
             The final approach is a narrow hill road. If it is your first visit,
             try to arrive before dark, and call{' '}
-            <a href={RESORT.phoneHref} className="underline! underline-offset-4">
+            <a
+              href={RESORT.phoneHref}
+              className="underline! underline-offset-4"
+            >
               {RESORT.phoneDisplay}
             </a>{' '}
             if the map confuses you.

@@ -23,7 +23,7 @@ import {
 import {
   breadcrumbNode,
   pageNode,
-  resortRef,
+  resortNode,
   stayNodes,
 } from '@/app/lib/schema';
 
@@ -54,7 +54,7 @@ const faq = toFaq([
   ],
   [
     'How many people can stay in the villa?',
-    'It is meant for two. A third guest can stay with an extra bed, which is charged separately.',
+    'It is meant for two. A third guest needs an extra bed, which is charged separately.',
   ],
   [
     'Is the pool water heated?',
@@ -71,7 +71,7 @@ export default function PrivatePoolVillaPage() {
     <div>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PATH,
             name: TITLE,
@@ -86,14 +86,14 @@ export default function PrivatePoolVillaPage() {
       <PageHero
         eyebrow="Vaduvanchal, Wayanad"
         title="Private Pool Villa in Wayanad"
-        description="Slide the glass doors open and the pool is right there, with the forest behind it."
+        description="A villa for two in Vaduvanchal, with a pool outside the bedroom that nobody else uses."
         image="/Rooms/Private Pool Villa.jpg"
         topic="the Private Pool Villa"
       />
 
       <Section
-        eyebrow="At a glance"
-        title="A villa with its own pool"
+        eyebrow="Facts"
+        title="The villa at a glance"
         description={`The Private Pool Villa at Chembarathi is a stay for two in Vaduvanchal, Wayanad, with a pool used only by the guests in the villa. It costs ${rupees(villa.rate)} a night plus GST (${total} in total), with breakfast.`}
       >
         <FactsTable
@@ -118,8 +118,8 @@ export default function PrivatePoolVillaPage() {
 
       <PanelGroup>
         <SplitPanel
-          tag="The pool"
-          title="A few steps from the bed"
+          tag="Outside"
+          title="The pool"
           image="/pages/private-pool-villa-from-above.jpg"
           alt="The Private Pool Villa from above, its roof and pool surrounded by trees"
           portrait
@@ -130,8 +130,7 @@ export default function PrivatePoolVillaPage() {
             every side.
           </p>
           <p>
-            It is a small pool for cooling off and sitting in together, not for
-            swimming lengths. For that, walk over to the{' '}
+            The larger pool, shared by all guests, is the{' '}
             <Link
               href="/infinity-pool"
               className="underline! underline-offset-4"
@@ -143,8 +142,8 @@ export default function PrivatePoolVillaPage() {
         </SplitPanel>
 
         <SplitPanel
-          tag="Inside"
-          title="Timber, glass and low light"
+          tag="The room"
+          title="Inside the villa"
           image={villa.image}
           alt={villa.imageAlt}
           reversed
@@ -155,8 +154,8 @@ export default function PrivatePoolVillaPage() {
             bathroom lets daylight through.
           </p>
           <p>
-            Two chairs sit outside under a covered deck, which is a good place
-            to be when it rains.
+            Two chairs sit outside on the covered deck, so you can still be
+            outdoors when it rains.
           </p>
         </SplitPanel>
       </PanelGroup>

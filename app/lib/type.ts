@@ -111,12 +111,6 @@ export interface policyCollection {
   };
 }
 
-export interface metadataCollection {
-  metadataCollection: {
-    items: MetaDataType[] | [];
-  };
-}
-
 export interface contentSectionWithGalleryCollection {
   contentSectionWithGalleryCollection: {
     items: ContentSectionWithGalleryType[] | [];

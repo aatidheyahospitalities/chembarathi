@@ -22,7 +22,7 @@ import {
 import {
   breadcrumbNode,
   pageNode,
-  resortRef,
+  resortNode,
   stayNodes,
 } from '@/app/lib/schema';
 
@@ -52,16 +52,12 @@ const faq = toFaq([
     `The suite is ${rupees(suite.rate)} a night plus 18% GST, which comes to ${total}. Breakfast is included. We last checked this rate on ${RATES_CHECKED}.`,
   ],
   [
-    'Does the suite have a private pool too?',
-    'The stay sold with its own pool is the Private Pool Villa. Suite guests can use the infinity pool, which is shared by everyone staying at the resort.',
-  ],
-  [
     'Can the room be decorated before we arrive?',
     'Tell us the occasion on WhatsApp when you book and we will confirm what we can arrange and what it costs.',
   ],
   [
     'Can we have dinner by candlelight?',
-    'Yes. Tell us which evening you would like when you book, so the kitchen has time to prepare. It is charged separately from the room.',
+    'Guests have had candlelight dinners here. Message us on WhatsApp with your date and we will confirm it and tell you the cost.',
   ],
 ]);
 
@@ -70,7 +66,7 @@ export default function HoneymoonSuitePage() {
     <div>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PATH,
             name: TITLE,
@@ -85,14 +81,14 @@ export default function HoneymoonSuitePage() {
       <PageHero
         eyebrow="Vaduvanchal, Wayanad"
         title="Honeymoon Suite with Jacuzzi in Wayanad"
-        description="A four-poster bed, a jacuzzi of your own, and nothing but trees past the glass."
+        description="A room for two with a four-poster bed, a jacuzzi and trees outside the glass doors."
         image={suite.image}
         topic="the Honeymoon Suite with Jacuzzi"
       />
 
       <Section
-        eyebrow="At a glance"
-        title="One suite, made for two"
+        eyebrow="Facts"
+        title="About the suite"
         description={`The Honeymoon Suite at Chembarathi is a room for two in Vaduvanchal, Wayanad, with its own jacuzzi. It costs ${rupees(suite.rate)} a night plus GST (${total} in total), with breakfast.`}
       >
         <FactsTable
@@ -118,36 +114,36 @@ export default function HoneymoonSuitePage() {
       <PanelGroup>
         <SplitPanel
           tag="The room"
-          title="Wrapped in warm timber"
+          title="A timber room with a four-poster bed"
           image="/Rooms/Honeymoon Suite with Jacuzzi.jpg"
-          alt="Honeymoon Suite with timber walls, sofa and glass doors to the balcony"
+          alt="Honeymoon Suite with timber walls, sofa and glass doors to the deck"
         >
           <p>
             The walls, floor and ceiling are all wood, and at night a soft light
-            runs under the bed and along the roofline. There is a sofa by the
-            window for slow mornings.
+            runs under the bed and along the roofline. There is a sofa and a
+            footstool across from the bed.
           </p>
           <p>
-            Glass doors run across one side of the room and open to a balcony
-            with two chairs, level with the trees.
+            Glass doors run across one side of the room and open to a deck with
+            two chairs.
           </p>
         </SplitPanel>
 
         <SplitPanel
           tag="Evenings"
-          title="Dinner, then a long soak"
+          title="Dinner at the resort"
           image="/gallery/masonry/9.jpg"
           alt="Stone path lit at dusk, leading to the thatched building at Chembarathi"
           reversed
         >
           <p>
-            Dinner is served at the restaurant from 8:30 to 10 PM. Order at
-            least three hours ahead, because the kitchen cooks to order.
+            Dinner is served at the restaurant from 8:30 to 10 PM. Meals are
+            slow-cooked, so order at least three hours ahead.
           </p>
           <p>
             For a birthday, anniversary or honeymoon, tell us before you arrive.
-            We can talk through a candlelight dinner and how you would like the
-            evening to go.
+            We will tell you what we can arrange for that evening and what it
+            costs.
           </p>
         </SplitPanel>
       </PanelGroup>

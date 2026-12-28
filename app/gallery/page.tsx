@@ -4,7 +4,7 @@ import SectionHeading from '../components/SectionHeading';
 import { buildMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import { PAGE_SEO } from '../lib/pageSeo';
-import { breadcrumbNode, pageNode, resortRef } from '../lib/schema';
+import { breadcrumbNode, pageNode, resortNode } from '../lib/schema';
 import MasonryGallery from '../components/gallery/MasonryGallery';
 import { applyDevRepeat } from '../lib/gallery/devRepeat';
 import { discoverGalleryImages } from '../lib/gallery/discoverGalleryImages';
@@ -48,7 +48,7 @@ export default async function GalleryPage() {
     <main className="pt-20!">
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PAGE_SEO.gallery.path,
             name: PAGE_SEO.gallery.title,

@@ -10,7 +10,7 @@ import RelatedPosts from '../components/RelatedPosts';
 import StickyRail from '../components/StickyRail';
 import JsonLd from '../../components/JsonLd';
 import { OG_IMAGE } from '../../lib/metadata';
-import { breadcrumbNode, RESORT_ID, resortRef } from '../../lib/schema';
+import { breadcrumbNode, RESORT_ID, resortNode } from '../../lib/schema';
 import {
   assetAlt,
   BLOG_BASE_URL,
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     <main className="pt-20!">
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           article,
           breadcrumbNode(`/blog/${post.slug}`, post.title),
         ]}

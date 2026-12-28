@@ -4,7 +4,7 @@ import Link from 'next/link';
 import SectionHeading from '../SectionHeading';
 import { STAYS, rupees, type StayKey } from '@/app/lib/resort';
 
-/** Links to other stays, each with its photograph and starting rate. */
+/** Links to other stays, each with its photograph and rate. */
 export default function StayCards({
   title,
   stays,
@@ -32,7 +32,7 @@ export default function StayCards({
                     src={stay.image}
                     alt={stay.imageAlt}
                     fill
-                    sizes="(max-width: 540px) 100vw, (max-width: 768px) 50vw, 33vw"
+                    sizes={`(max-width: 540px) 100vw, (max-width: 768px) 50vw, ${stays.length === 2 ? '50vw' : '33vw'}`}
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                   />
                 </div>
@@ -40,7 +40,7 @@ export default function StayCards({
                   {stay.name}
                 </h3>
                 <p className="text-lg-regular text-(--typography-color-primary-100)">
-                  From {rupees(stay.rate)} a night plus GST
+                  {rupees(stay.rate)} a night plus GST
                 </p>
               </Link>
             </li>

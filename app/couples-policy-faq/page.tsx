@@ -39,7 +39,7 @@ const faq = toFaq([
   ],
   [
     'Which ID should we carry?',
-    'Bring a government photo ID for each guest and show it at check-in. Guests aged 12 to 15 need a valid ID too. If you have a question about ID, message us before you book.',
+    'Please carry photo ID for every adult. Guests aged 12 to 15 must also show a valid ID at check-in. If you have a question about ID, message us before you book.',
   ],
   [
     'What are the check-in and check-out times?',
@@ -47,7 +47,7 @@ const faq = toFaq([
   ],
   [
     'Are children allowed?',
-    'Yes. Children under 12 must be with an adult at all times. The property is on a hillside, with steps, forest and a pool.',
+    'Yes. Children under 12 must be with an adult at all times. There are steps, forest and a pool on the property.',
   ],
   ['Are pets allowed?', 'No, we are not able to host pets.'],
   [
@@ -77,7 +77,7 @@ export default function CouplesPolicyPage() {
           as="h1"
           eyebrow="Good to know"
           title="A Couple Friendly Resort in Wayanad"
-          description="Yes, Chembarathi is couple friendly. Rooms are set for two, visitors are not allowed in the cottages, and check-in is from 2 PM with a photo ID for each guest. The house rules are below, in plain words."
+          description="Yes, Chembarathi is couple friendly. Rooms are set for two, visitors are not allowed in the cottages, and check-in is from 2 PM. The house rules are below."
         >
           <ActionLinks topic="the house rules" />
         </SectionHeading>
@@ -88,8 +88,8 @@ export default function CouplesPolicyPage() {
             ['Check-in', `From ${RESORT.checkIn}`],
             ['Check-out', `By ${RESORT.checkOut}`],
             ['Early or late', 'If a room is free, at extra cost'],
-            ['ID', 'Photo ID for each guest'],
-            ['Guests per room', 'Two. A third needs an extra bed'],
+            ['ID', 'Please carry photo ID. Required for ages 12 to 15 as well'],
+            ['Guests per room', 'Two. Ask us about extra beds'],
             ['Visitors', 'Not allowed in the cottages'],
             ['Children', 'Welcome. Under 12 with an adult at all times'],
             ['Pets', 'Not allowed'],
@@ -103,7 +103,7 @@ export default function CouplesPolicyPage() {
       <PanelGroup>
         <SplitPanel
           tag="Privacy"
-          title="Space between you and everyone else"
+          title="Cottages set apart"
           image="/gallery/masonry/3.jpg"
           alt="Timber cottage on stilts in the forest at Chembarathi"
         >
@@ -132,7 +132,7 @@ export default function CouplesPolicyPage() {
 
         <SplitPanel
           tag="Meals"
-          title="Order early, eat fresh"
+          title="Meal times"
           image="/pages/thatched-roof-from-above.jpg"
           alt="Thatched roof at Chembarathi seen from above, with garden all around"
           reversed
@@ -143,9 +143,8 @@ export default function CouplesPolicyPage() {
             to 6:30 PM and dinner from 8:30 to 10 PM.
           </p>
           <p>
-            Meals are cooked to order, so tell the kitchen at least three hours
-            before. Meals that come with your booking are served at the
-            restaurant.
+            Our food is slow-cooked, so order at least three hours before. Meals
+            that come with your booking are served at the restaurant.
           </p>
         </SplitPanel>
       </PanelGroup>

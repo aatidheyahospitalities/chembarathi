@@ -31,16 +31,11 @@ const amenity = (name: string): Node => ({
   value: true,
 });
 
-/** Short form, for pages that only need to say which resort they are about. */
-export const resortRef: Node = {
+export const resortNode: Node = {
   '@type': 'Resort',
   '@id': RESORT_ID,
   name: RESORT.name,
   url: SITE_URL,
-};
-
-export const resortNode: Node = {
-  ...resortRef,
   alternateName: [SITE_NAME, 'Chembarathi Resort'],
   description:
     'Boutique resort in Vaduvanchal, Wayanad, with a private pool villa, a honeymoon suite with jacuzzi, four cottage types and an infinity pool.',
@@ -119,9 +114,16 @@ export function pageNode({
     name,
     description,
     inLanguage: 'en-IN',
-    isPartOf: { '@id': WEBSITE_ID },
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
     about: { '@id': RESORT_ID },
-    ...(image && { primaryImageOfPage: absolute(image) }),
+    ...(image && {
+      primaryImageOfPage: { '@type': 'ImageObject', url: absolute(image) },
+    }),
   };
 }
 
@@ -158,7 +160,7 @@ export function stayNodes(stay: Stay): Node[] {
 
   return [
     {
-      '@type': 'HotelRoom',
+      '@type': ['HotelRoom', 'Product'],
       '@id': roomId,
       name: stay.name,
       url,

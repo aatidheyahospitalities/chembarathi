@@ -8,7 +8,7 @@ import ExperiencePanel from './components/ExperiencePanel';
 import { buildMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import { PAGE_SEO } from '../lib/pageSeo';
-import { breadcrumbNode, faqNode, pageNode, resortRef } from '../lib/schema';
+import { breadcrumbNode, faqNode, pageNode, resortNode } from '../lib/schema';
 
 /**
  * The panels come from Contentful via `getExperiences`, which falls back to
@@ -27,7 +27,7 @@ export default async function ExperiencePage() {
     <main>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PAGE_SEO.experience.path,
             name: PAGE_SEO.experience.title,

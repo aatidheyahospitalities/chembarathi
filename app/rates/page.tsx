@@ -43,7 +43,7 @@ const stays = [...STAY_LIST].sort((a, b) => a.rate - b.rate);
 const faq = toFaq([
   [
     'What is the price per night at Chembarathi Wayanad?',
-    `Rooms run from ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night before tax. With 18% GST that is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))}, breakfast included.`,
+    `For ${RATES_STAY_MONTH}, rooms cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night before tax. With 18% GST that is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))}, breakfast included.`,
   ],
   [
     'Is breakfast included?',
@@ -80,7 +80,7 @@ export default function RatesPage() {
           as="h1"
           eyebrow="Rates"
           title="Chembarathi Wayanad Room Rates"
-          description={`Rooms at Chembarathi Wayanad start at ${rupees(LOWEST_RATE)} a night plus GST, or ${rupees(withGst(LOWEST_RATE))} in total, with breakfast. The Private Pool Villa and Honeymoon Suite cost more. The booking page always has the rate for your dates.`}
+          description={`Rooms at Chembarathi Wayanad cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST, with breakfast. That is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))} in total. The booking page always has the rate for your dates.`}
         >
           <ActionLinks topic="room rates" />
         </SectionHeading>
@@ -107,8 +107,8 @@ export default function RatesPage() {
 
       <Section
         eyebrow="What you get"
-        title="Included, and not included"
-        description="Every stay comes with breakfast and the run of the grounds. Meals other than breakfast are cooked to order, so please tell the kitchen at least three hours ahead."
+        title="What the rate includes"
+        description="Every stay comes with breakfast. Our food is slow-cooked, so please order lunch and dinner at least three hours ahead."
       >
         <FactsTable
           caption="What the rate includes"

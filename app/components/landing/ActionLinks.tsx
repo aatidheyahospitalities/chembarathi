@@ -10,7 +10,7 @@ export default function ActionLinks({
   centered = false,
 }: Readonly<{ topic: string; centered?: boolean }>) {
   const secondary =
-    'text-lg-regular text-(--typography-color-secondary-100)! underline! underline-offset-8 decoration-(--typography-color-primary-400) transition-opacity hover:opacity-70';
+    'text-lg-regular text-(--typography-color-secondary-100)! underline! underline-offset-8 decoration-(--typography-color-primary-400)! transition-opacity hover:opacity-70';
 
   return (
     <div

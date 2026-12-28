@@ -8,7 +8,7 @@ import FeatureSection from './components/FeatureSection';
 import { buildMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import { PAGE_SEO } from '../lib/pageSeo';
-import { breadcrumbNode, faqNode, pageNode, resortRef } from '../lib/schema';
+import { breadcrumbNode, faqNode, pageNode, resortNode } from '../lib/schema';
 
 export const revalidate = 600;
 
@@ -26,7 +26,7 @@ export default async function AboutPage() {
     <main className="pt-20!">
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PAGE_SEO.about.path,
             name: PAGE_SEO.about.title,

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import JsonLd from '@/app/components/JsonLd';
 import FaqList from '@/app/components/landing/FaqList';
 import { DataTable } from '@/app/components/landing/FactsTable';
+import ScrollToHash from '@/app/components/landing/ScrollToHash';
 import PageHero from '@/app/components/landing/PageHero';
 import RelatedPages from '@/app/components/landing/RelatedPages';
 import Section from '@/app/components/landing/Section';
@@ -16,7 +17,7 @@ import { RATES_CHECKED, STAYS, rupees, withGst } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   pageNode,
-  resortRef,
+  resortNode,
   stayNodes,
 } from '@/app/lib/schema';
 
@@ -31,7 +32,7 @@ const cottages = [mountain, poolMountain, forest, lawn];
 const VIEWS: Record<string, string> = {
   mountain: 'The mountain across the valley',
   poolMountain: 'The infinity pool and the mountain',
-  forest: 'Trees on all sides',
+  forest: 'The forest',
   lawn: 'The garden and lawn',
 };
 
@@ -54,11 +55,7 @@ const faq = toFaq([
   ],
   [
     'Which cottage is best for a small family?',
-    'The Premium Cottage with Mountain View takes up to four guests, the most of any stay here. The other three take up to three. Rooms are set for two, and an extra bed is charged separately.',
-  ],
-  [
-    'Are the forest view cottages darker?',
-    'They sit under trees, so they get more shade and feel cooler. If you like a bright room with a long view, choose one of the Premium Cottages.',
+    'The Premium Cottage with Mountain View, which takes up to four guests. The others take up to three. Rooms are set for two and extra beds are charged separately, so tell us your numbers before you book.',
   ],
   [
     'Is breakfast included?',
@@ -73,7 +70,7 @@ export default function CottagesPage() {
     <div>
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({
             path: PATH,
             name: TITLE,
@@ -86,18 +83,19 @@ export default function CottagesPage() {
         ]}
       />
 
+      <ScrollToHash />
       <PageHero
         eyebrow="Vaduvanchal, Wayanad"
         title="Forest and Mountain View Cottages in Wayanad"
-        description="Four kinds of cottage on one hillside. The difference is what you wake up to."
+        description="Compare the four cottages by view, size of group and price."
         image="/cottages/premium-cottage-mountain-view.jpg"
         topic="the cottages"
       />
 
       <Section
         eyebrow="Compare"
-        title="Four cottages, four views"
-        description={`Chembarathi has four cottage types in Vaduvanchal, Wayanad. They start at ${rupees(lawn.rate)} a night plus GST with breakfast, and take three or four guests. For a wide hill view pick a Premium Cottage. For shade and quiet, pick Forest View.`}
+        title="The four cottages"
+        description={`Chembarathi has four cottage types in Vaduvanchal, Wayanad. They cost ${rupees(lawn.rate)} to ${rupees(poolMountain.rate)} a night plus GST, with breakfast. Pick a Premium Cottage for the mountain view, or a Deluxe Cottage for the forest or the lawn.`}
       >
         <DataTable
           caption="Cottages compared"
@@ -122,22 +120,24 @@ export default function CottagesPage() {
       <PanelGroup>
         <SplitPanel
           id="mountain-view"
-          tag={`From ${rupees(mountain.rate)} plus GST`}
+          tag={`${rupees(mountain.rate)} plus GST`}
           title="Premium Cottage with Mountain View"
           image={mountain.image}
           alt={mountain.imageAlt}
         >
           <p>
-            The bed faces the glass, and the glass faces the mountain. Two
-            chairs and a small table wait on the balcony for the first tea of
-            the day.
+            The bed looks out through glass doors to the mountain. There are two
+            chairs and a small table on the balcony.
           </p>
-          <p>It takes up to four guests, more than any other stay here.</p>
+          <p>
+            Rooms are set for two. This is the one that can take up to four, so
+            ask us about extra beds when you book.
+          </p>
         </SplitPanel>
 
         <SplitPanel
           id="pool-and-mountain-view"
-          tag={`From ${rupees(poolMountain.rate)} plus GST`}
+          tag={`${rupees(poolMountain.rate)} plus GST`}
           title="Premium Cottage with Pool & Mountain View"
           image={poolMountain.image}
           alt={poolMountain.imageAlt}
@@ -161,20 +161,20 @@ export default function CottagesPage() {
 
         <SplitPanel
           id="forest-view"
-          tag={`From ${rupees(forest.rate)} plus GST`}
+          tag={`${rupees(forest.rate)} plus GST`}
           title="Deluxe Cottage with Forest View"
           image={forest.image}
           alt={forest.imageAlt}
         >
           <p>
-            Forest on every side and a timber ceiling overhead. This is the
-            cottage for reading, sleeping late and listening to the rain.
+            A timber-lined room with a wide bed, a desk and an armchair, on the
+            forest side of the property.
           </p>
         </SplitPanel>
 
         <SplitPanel
           id="lawn-view"
-          tag={`From ${rupees(lawn.rate)} plus GST`}
+          tag={`${rupees(lawn.rate)} plus GST`}
           title="Deluxe Cottage with Lawn View"
           image="/pages/forest-steps.jpg"
           alt="Stone steps climbing past the lawn and into the trees"
@@ -182,9 +182,8 @@ export default function CottagesPage() {
           portrait
         >
           <p>
-            Our simplest way to stay. You step out to open lawn, with the forest
-            path close by and the same breakfast, pool and gardens as every
-            other guest.
+            The lowest rate of our six stays. It looks onto the lawn, and comes
+            with the same breakfast and use of the grounds as every other room.
           </p>
         </SplitPanel>
       </PanelGroup>

@@ -11,12 +11,12 @@ import SectionHeading from '@/app/components/SectionHeading';
 import { pageLinks } from '@/app/components/landing/links';
 import { buildMetadata } from '@/app/lib/metadata';
 import { RESORT } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortRef } from '@/app/lib/schema';
+import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
 
 const PATH = '/reviews';
 const TITLE = 'Chembarathi Wayanad Reviews from Guests';
 const DESCRIPTION =
-  'Read Chembarathi Wayanad reviews from guests, see the Google and Tripadvisor scores with dates, and find links to every review on the original sites.';
+  'Read Chembarathi Wayanad reviews from guests, see the Google and Tripadvisor scores with dates, and find links to the review sites.';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
@@ -72,7 +72,7 @@ export default function ReviewsPage() {
     <div className="pt-20!">
       <JsonLd
         graph={[
-          resortRef,
+          resortNode,
           pageNode({ path: PATH, name: TITLE, description: DESCRIPTION }),
           breadcrumbNode(PATH, 'Guest reviews'),
         ]}
@@ -132,7 +132,7 @@ export default function ReviewsPage() {
       <Section
         eyebrow="In their words"
         title="From recent guests"
-        description="Three reviews from this year, as the guests wrote them."
+        description="Three reviews from 2026, as the guests wrote them."
       >
         <ul className="grid grid-cols-3 gap-(--spacing-padding-6x) lg:!grid-cols-1">
           {REVIEWS.map(review => (
