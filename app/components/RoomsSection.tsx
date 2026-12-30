@@ -3,6 +3,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+
+import { STAY_LIST } from "../lib/resort";
 
 /**
  * Full-height product image carousel.
@@ -180,6 +183,7 @@ export default function ProductCarousel({ slides = DEFAULT_SLIDES }) {
       : 0;
 
   const active = slides[current];
+  const stay = STAY_LIST.find((item) => item.name === active.title);
 
   return (
     <section
@@ -250,7 +254,7 @@ export default function ProductCarousel({ slides = DEFAULT_SLIDES }) {
         {/* Room Information Overlay */}
         <div className="absolute bottom-0 left-0 right-0 flex flex-col items-center gap-4 py-6 px-[clamp(20px,4vw,48px)] bg-gradient-to-t from-black/60 via-black/40 to-transparent">
           <div className="text-center">
-            <p className="text-base font-medium text-white mb-1 leading-tight">{active.title}</p>
+            <p className="text-base font-medium text-white mb-1 leading-tight">{stay ? <Link href={stay.path}>{active.title}</Link> : active.title}</p>
             <p className="text-sm text-white/70 leading-tight">{active.size}</p>
           </div>
           {loopable && (
