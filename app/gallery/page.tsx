@@ -25,7 +25,7 @@ const GALLERY_TITLE = 'Moments at Chembarathi';
  * cottages, Wayanad, Kerala — without either reading like a keyword list.
  */
 const GALLERY_DESCRIPTION =
-  'A closer look at the estate — private pool villas and forest cottages, ' +
+  'A closer look at the estate: private pool villas and forest cottages, ' +
   'misted mornings over the Wayanad hills, and the unhurried evenings in ' +
   'between. Every photograph was taken here in Kerala, on the grounds at ' +
   'Chembarathi, exactly as you will find it.';

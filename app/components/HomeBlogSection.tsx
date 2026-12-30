@@ -26,7 +26,7 @@ export default function HomeBlogSection({
       <SectionHeading
         eyebrow="Journal"
         title="Stories From The Hills"
-        description="Notes on slow mornings, monsoon light, and the people and produce of Wayanad — written from the estate, at the pace the place keeps."
+        description="Notes on slow mornings, monsoon light, and the people and produce of Wayanad, written from the estate, at the pace the place keeps."
       />
 
       {/* `BlogRow` emits `[data-reveal]` but is server-rendered; this client

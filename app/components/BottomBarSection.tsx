@@ -9,58 +9,21 @@ import {
   navigateWithScrollReset,
   getPolicyFooterHref,
 } from '../policy/utils';
-import { BOOKING_ENGINE_URL, RESORT, STAYS } from '../lib/resort';
+import { BOOKING_ENGINE_URL, RESORT } from '../lib/resort';
+import { SITE_MAP_PATH, SITE_SECTIONS } from '../lib/sitePages';
 
 type FooterLink = { label: string; href: string };
 
-const { villa, suite, poolMountain, mountain, forest, lawn } = STAYS;
-
-/**
- * Every page of the site is linked from here, except single journal posts, so
- * a new page should get a line in one of these columns.
- */
-const COLUMNS: { title: string; links: FooterLink[] }[] = [
-  {
-    title: 'Suites & Cottages',
-    links: [
-      ...[villa, suite, poolMountain, mountain, forest, lawn].map(stay => ({
-        label: stay.name,
-        href: stay.path,
-      })),
-      { label: 'Room Rates', href: '/rates' },
-    ],
-  },
-  {
-    title: 'Plan Your Stay',
-    links: [
-      { label: 'Honeymoon Package', href: '/honeymoon' },
-      { label: 'Infinity Pool', href: '/infinity-pool' },
-      { label: 'Couples and House Rules', href: '/couples-policy-faq' },
-      { label: 'Guest Reviews', href: '/reviews' },
-      { label: 'How to Reach Us', href: '/location' },
-      {
-        label: 'Near Edakkal Caves',
-        href: '/near/edakkal-ambalavayal-vaduvanchal',
-      },
-    ],
-  },
-  {
-    title: 'Quick Links',
-    links: [
-      { label: 'Home', href: '/' },
-      { label: 'About', href: '/about' },
-      { label: 'Experience', href: '/experience' },
-      { label: 'Gallery', href: '/gallery' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Contact', href: '/contact' },
-      { label: 'Book Online', href: BOOKING_ENGINE_URL },
-    ],
-  },
-];
+const BOOK_ONLINE: FooterLink = {
+  label: 'Book Online',
+  href: BOOKING_ENGINE_URL,
+};
 
 const VISIT_LINKS: FooterLink[] = [
   { label: RESORT.phoneDisplay, href: RESORT.phoneHref },
   { label: 'Get Directions', href: RESORT.directionsUrl },
+  BOOK_ONLINE,
+  { label: 'Site Map', href: SITE_MAP_PATH },
 ];
 
 const POLICY_LABELS = [
@@ -114,10 +77,10 @@ export default function BottomBarSection() {
           aria-label="Footer"
           className="grid grid-cols-4 gap-[52px] md:!grid-cols-2 xs:!grid-cols-1"
         >
-          {COLUMNS.map(column => (
-            <Column key={column.title} title={column.title}>
-              {column.links.map(link => (
-                <FooterItem key={link.label} {...link} />
+          {SITE_SECTIONS.map(section => (
+            <Column key={section.title} title={section.title}>
+              {section.pages.map(({ label, href }) => (
+                <FooterItem key={label} label={label} href={href} />
               ))}
             </Column>
           ))}

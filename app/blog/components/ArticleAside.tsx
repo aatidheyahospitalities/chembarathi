@@ -14,7 +14,7 @@ export default function ArticleAside({
   return (
     <aside className="flex flex-col gap-(--spacing-padding-5x) md:!gap-(--spacing-padding-4x)">
       <p className="text-md-regular uppercase text-(--typography-color-secondary-500)">
-        {`Journal — ${formatPostDate(date)}`}
+        {`Journal, ${formatPostDate(date)}`}
       </p>
 
       <p className="text-lg-regular text-(--typography-color-secondary-800)">

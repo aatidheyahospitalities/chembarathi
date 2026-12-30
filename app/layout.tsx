@@ -28,7 +28,7 @@ export const metadata: Metadata = {
      it twice — "Journal | Chembarathi Wayanad | Chembarathi Wayanad". */
   title: SITE_NAME,
   description:
-    'A luxury boutique resort in Wayanad — private pool villas and forest cottages set in the hills of Kerala.',
+    'A luxury boutique resort in Wayanad with private pool villas and forest cottages, set in the hills of Kerala.',
   icons: {
     icon: '/Icons/Favicon.svg',
   },

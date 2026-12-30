@@ -17,7 +17,7 @@ export const revalidate = 600;
    description are in `lib/pageSeo.ts`. */
 const MASTHEAD_TITLE = 'Stories From The Hills';
 const MASTHEAD_INTRO =
-  'Notes on slow mornings, monsoon light, and the people and produce of Wayanad — written from the estate, at the pace the place keeps.';
+  'Notes on slow mornings, monsoon light, and the people and produce of Wayanad, written from the estate, at the pace the place keeps.';
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.blog);
 

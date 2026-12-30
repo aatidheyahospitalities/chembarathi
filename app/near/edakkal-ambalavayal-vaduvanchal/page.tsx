@@ -186,7 +186,7 @@ export default function NearbyPage() {
         title="Where You Would Stay"
         stays={['mountain', 'villa', 'forest']}
       />
-      <RelatedPages links={pageLinks('location', 'rates', 'honeymoon')} />
+      <RelatedPages links={pageLinks('areas', 'location', 'rates')} />
     </div>
   );
 }
