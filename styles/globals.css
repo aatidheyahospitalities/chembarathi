@@ -742,8 +742,36 @@ body {
   transform: translate3d(0, -120%, 0);
 }
 
+/* A soft shade behind the clear header, so the white logo and links stay
+   readable over photos. It uses the page colour, so plain pages look the same.
+   Not needed once the header has its own background, or while it is hidden. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(21 30 25 / 0.72) 0%,
+    rgb(21 30 25 / 0.62) 25%,
+    rgb(21 30 25 / 0.42) 50%,
+    rgb(21 30 25 / 0.16) 75%,
+    rgb(21 30 25 / 0.05) 90%,
+    rgb(21 30 25 / 0) 100%
+  );
+  transition: opacity 0.6s cubic-bezier(0.24, 0.43, 0.15, 0.97);
+}
+
+.site-header[data-visible='false']::before,
+.site-header[data-scrolled='true']::before {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .site-header {
+  .site-header,
+  .site-header::before {
     transition: none;
   }
 }
