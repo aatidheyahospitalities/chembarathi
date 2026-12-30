@@ -76,11 +76,10 @@ export default function RatesPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: '/og/rates.jpg',
           }),
           breadcrumbNode(PATH, 'Room rates'),
           faqNode(PATH, faq),
-          ...stays.map(stayNode),
+          ...stays.map(stay => stayNode(stay)),
         ]}
       />
 

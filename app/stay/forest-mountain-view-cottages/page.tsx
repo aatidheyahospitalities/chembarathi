@@ -77,11 +77,11 @@ export default function CottagesPage() {
             name: TITLE,
             description: DESCRIPTION,
             type: 'CollectionPage',
-            image: '/pages/cottage-stone-path.jpg',
+            image: '/cottages/premium-cottage-mountain-view.jpg',
           }),
           breadcrumbNode(PATH, 'Forest and mountain view cottages'),
           faqNode(PATH, faq),
-          ...cottages.map(stayNode),
+          ...cottages.map(stay => stayNode(stay)),
         ]}
       />
 

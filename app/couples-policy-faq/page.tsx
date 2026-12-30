@@ -72,7 +72,7 @@ export default function CouplesPolicyPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: '/og/couples.jpg',
+            image: '/gallery/masonry/3.jpg',
           }),
           breadcrumbNode(PATH, 'Couples and house rules'),
           faqNode(PATH, faq),

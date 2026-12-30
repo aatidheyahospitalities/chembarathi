@@ -24,7 +24,6 @@ const PATH = '/near/edakkal-ambalavayal-vaduvanchal';
 const TITLE = 'Resort near Edakkal Caves, Ambalavayal and Vaduvanchal';
 const DESCRIPTION =
   'Stay at a resort in Vaduvanchal, near Edakkal Caves and Ambalavayal in Wayanad. Distances from the resort, opening days, ticket limits and a one-day plan.';
-const IMAGE = '/pages/valley-view.jpg';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
@@ -88,7 +87,7 @@ export default function NearbyPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: IMAGE,
+            image: '/gallery/masonry/9.jpg',
           }),
           breadcrumbNode(PATH, 'What is nearby'),
           faqNode(PATH, faq),

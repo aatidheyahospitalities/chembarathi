@@ -79,7 +79,7 @@ export default function LocationPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: '/og/location.jpg',
+            image: '/gallery/masonry/9.jpg',
           }),
           breadcrumbNode(PATH, 'How to reach us'),
           faqNode(PATH, faq),

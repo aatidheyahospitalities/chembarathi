@@ -31,7 +31,6 @@ export default async function AboutPage() {
             path: PAGE_SEO.about.path,
             name: PAGE_SEO.about.title,
             description: PAGE_SEO.about.description,
-            image: PAGE_SEO.about.image,
             type: 'AboutPage',
           }),
           breadcrumbNode(PAGE_SEO.about.path, 'About'),

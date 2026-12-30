@@ -3,13 +3,12 @@ import {
   HIGHEST_RATE,
   LOWEST_RATE,
   RESORT,
-  ROOM_AMENITIES,
   STAY_LIST,
   rupees,
   withGst,
   type Stay,
 } from './resort';
-import { OG_IMAGE, SITE_NAME, SITE_URL } from './metadata';
+import { SITE_NAME, SITE_URL } from './metadata';
 import type { FaqItemType } from './type';
 
 /**
@@ -122,7 +121,7 @@ type PageInput = {
   name: string;
   description: string;
   type?: string;
-  /** The page's main picture. Defaults to the site's sharing picture. */
+  /** A picture shown on the page. */
   image?: string;
   /** Path and hash of the node this page is mostly about. */
   mainEntity?: string;
@@ -133,7 +132,7 @@ export function pageNode({
   name,
   description,
   type = 'WebPage',
-  image = OG_IMAGE.url,
+  image,
   mainEntity,
 }: PageInput): Node {
   const url = `${SITE_URL}${path}`;
@@ -152,7 +151,9 @@ export function pageNode({
       url: SITE_URL,
     },
     about: { '@id': RESORT_ID },
-    primaryImageOfPage: { '@type': 'ImageObject', url: absolute(image) },
+    ...(image && {
+      primaryImageOfPage: { '@type': 'ImageObject', url: absolute(image) },
+    }),
     ...(path !== '/' && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
     ...(mainEntity && { mainEntity: { '@id': `${SITE_URL}${mainEntity}` } }),
   };
@@ -187,9 +188,10 @@ export function faqNode(path: string, faq?: FaqItemType | null): Node | null {
 /**
  * A room with its price. The offer has to sit inside the room, because Google
  * ignores a product that has no price of its own. The price is the total a
- * guest pays, with GST, as shown on the page.
+ * guest pays, with GST, as shown on the page. Pass `amenities` only where the
+ * page lists them.
  */
-export function stayNode(stay: Stay): Node {
+export function stayNode(stay: Stay, amenities: string[] = []): Node {
   return {
     '@type': ['HotelRoom', 'Product'],
     '@id': roomIdFor(stay),
@@ -200,7 +202,7 @@ export function stayNode(stay: Stay): Node {
     brand: { '@type': 'Brand', name: SITE_NAME },
     containedInPlace: { '@id': RESORT_ID },
     occupancy: { '@type': 'QuantitativeValue', maxValue: stay.maxGuests },
-    amenityFeature: [...stay.features, ...ROOM_AMENITIES].map(amenity),
+    amenityFeature: [...stay.features, ...amenities].map(amenity),
     offers: {
       '@type': 'Offer',
       url: BOOKING_ENGINE_URL,

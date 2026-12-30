@@ -80,7 +80,6 @@ export default function ReviewsPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: '/og/reviews.jpg',
           }),
           breadcrumbNode(PATH, 'Guest reviews'),
         ]}

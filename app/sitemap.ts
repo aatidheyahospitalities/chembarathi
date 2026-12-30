@@ -27,8 +27,13 @@ const PATHS = [
   '/policy',
 ];
 
-/** Change this when the text or prices on these pages change. */
+/**
+ * When the text or prices on the pages we write here last changed. The other
+ * pages are edited in Contentful, so they carry no date.
+ */
 const LAST_CHANGED = '2026-12-30';
+const DATED =
+  /^\/(stay|near|honeymoon|rates|infinity-pool|couples|location|reviews|gallery)/;
 
 /** Pictures to list for image search. */
 const IMAGES: Record<string, string[]> = {
@@ -57,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...PATHS.map(path => ({
       url: `${SITE_URL}${path}`,
-      lastModified: LAST_CHANGED,
+      ...(DATED.test(path) && { lastModified: LAST_CHANGED }),
       ...(IMAGES[path] && {
         images: IMAGES[path].map(image => `${SITE_URL}${image}`),
       }),

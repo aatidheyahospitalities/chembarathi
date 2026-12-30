@@ -24,7 +24,6 @@ const PATH = '/infinity-pool';
 const TITLE = 'Infinity Pool Resort in Wayanad | Chembarathi';
 const DESCRIPTION =
   'Chembarathi is a resort in Wayanad with an infinity pool facing a forested valley, open to all guests, and a villa with its own pool. Photos and pool rules.';
-const IMAGE = '/pages/infinity-pool-valley.jpg';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
@@ -67,7 +66,7 @@ export default function InfinityPoolPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: IMAGE,
+            image: '/gallery/masonry/10.jpg',
           }),
           breadcrumbNode(PATH, 'Infinity pool'),
           faqNode(PATH, faq),

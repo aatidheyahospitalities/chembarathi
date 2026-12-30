@@ -78,7 +78,7 @@ export default function HoneymoonSuitePage() {
           }),
           breadcrumbNode(PATH, suite.name),
           faqNode(PATH, faq),
-          stayNode(suite),
+          stayNode(suite, ROOM_AMENITIES),
         ]}
       />
 

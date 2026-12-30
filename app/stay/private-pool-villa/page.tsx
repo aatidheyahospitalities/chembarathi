@@ -29,9 +29,9 @@ import {
 } from '@/app/lib/schema';
 
 const PATH = '/stay/private-pool-villa';
-const TITLE = 'Private Pool Villa in Wayanad | Resort in Vaduvanchal';
+const TITLE = 'Private Pool Villa in Wayanad | Chembarathi Resort';
 const DESCRIPTION =
-  'Chembarathi is a honeymoon resort in Vaduvanchal, Wayanad, with a private pool villa for couples. See photos, what is included and the price with GST.';
+  'A private pool villa for couples and honeymoons at Chembarathi, Vaduvanchal, Wayanad. See photos, what is included and the price with GST.';
 
 const villa = STAYS.villa;
 const total = rupees(withGst(villa.rate));
@@ -83,7 +83,7 @@ export default function PrivatePoolVillaPage() {
           }),
           breadcrumbNode(PATH, villa.name),
           faqNode(PATH, faq),
-          stayNode(villa),
+          stayNode(villa, ROOM_AMENITIES),
         ]}
       />
 
