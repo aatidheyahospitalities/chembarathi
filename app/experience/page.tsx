@@ -6,6 +6,9 @@ import { getExperiences } from './data';
 import ExperienceHero from './components/ExperienceHero';
 import ExperiencePanel from './components/ExperiencePanel';
 import { buildMetadata } from '../lib/metadata';
+import JsonLd from '../components/JsonLd';
+import { PAGE_SEO } from '../lib/pageSeo';
+import { breadcrumbNode, faqNode, pageNode, resortNode } from '../lib/schema';
 
 /**
  * The panels come from Contentful via `getExperiences`, which falls back to
@@ -15,18 +18,25 @@ import { buildMetadata } from '../lib/metadata';
  */
 export const revalidate = 600;
 
-export const metadata: Metadata = buildMetadata({
-  path: '/experience',
-  title: 'Experience | Chembarathi Wayanad',
-  description:
-    'Forest therapy walks, sunrise yoga, Ayurvedic spa rituals, dining under open skies, and an infinity pool over the valley — the experiences that shape a stay at Chembarathi Wayanad.',
-});
+export const metadata: Metadata = buildMetadata(PAGE_SEO.experience);
 
 export default async function ExperiencePage() {
   const experiences = await getExperiences();
 
   return (
     <main>
+      <JsonLd
+        graph={[
+          resortNode,
+          pageNode({
+            path: PAGE_SEO.experience.path,
+            name: PAGE_SEO.experience.title,
+            description: PAGE_SEO.experience.description,
+          }),
+          breadcrumbNode(PAGE_SEO.experience.path, 'Experience'),
+          faqNode(PAGE_SEO.experience.path, experienceFaq),
+        ]}
+      />
       <ExperienceHero />
 
       <div className="section-wrapper flex flex-col gap-(--spacing-padding-20x) xs:!gap-(--spacing-padding-16x)">

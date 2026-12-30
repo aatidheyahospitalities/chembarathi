@@ -8,7 +8,9 @@ import ArticleHero from '../components/ArticleHero';
 import ArticleMasthead from '../components/ArticleMasthead';
 import RelatedPosts from '../components/RelatedPosts';
 import StickyRail from '../components/StickyRail';
+import JsonLd from '../../components/JsonLd';
 import { OG_IMAGE } from '../../lib/metadata';
+import { breadcrumbNode, RESORT_ID, resortNode } from '../../lib/schema';
 import {
   assetAlt,
   BLOG_BASE_URL,
@@ -83,30 +85,30 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   const relatedPosts = await getRelatedPosts(slug);
 
-  const structuredData = {
-    '@context': 'https://schema.org',
+  const url = `${BLOG_BASE_URL}/${post.slug}`;
+  const article = {
     '@type': 'BlogPosting',
+    '@id': `${url}#article`,
     headline: post.title,
     description:
       post.metaData?.description || excerptFromRichText(post.content),
     datePublished: toIsoDate(post.date),
+    inLanguage: 'en-IN',
     image: post.coverImage?.url ? [post.coverImage.url] : undefined,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${BLOG_BASE_URL}/${post.slug}`,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Chembarathi Wayanad',
-      url: 'https://chembarathi.com',
-    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    author: { '@id': RESORT_ID },
+    publisher: { '@id': RESORT_ID },
+    about: { '@id': RESORT_ID },
   };
 
   return (
     <main className="pt-20!">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      <JsonLd
+        graph={[
+          resortNode,
+          article,
+          breadcrumbNode(`/blog/${post.slug}`, post.title),
+        ]}
       />
 
       <article>

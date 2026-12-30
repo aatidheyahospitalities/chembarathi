@@ -1,12 +1,16 @@
+import type { Metadata } from 'next';
 import { contentfulFetch } from './API/Contentful/getContent';
-import { metadataCollection, pagetypeoneCollection } from './lib/type';
-import { homeContentQuery, homeMetaDataQuery } from './API/Query/query';
+import { pagetypeoneCollection } from './lib/type';
+import { homeContentQuery } from './API/Query/query';
 import { buildMetadata } from './lib/metadata';
+import { PAGE_SEO } from './lib/pageSeo';
+import { faqNode, pageNode, resortNode, websiteNode } from './lib/schema';
 import { getLatestPosts } from './blog/data';
 import { HOME_POST_COUNT } from './blog/utils';
 import dynamic from 'next/dynamic';
 
 import Banner from './components/Banner';
+import JsonLd from './components/JsonLd';
 import RoomsSection from '@/app/components/RoomsSection';
 import CommonSection from './components/valuesection/ValueSection';
 const CommonSectionWithGallery = dynamic(
@@ -22,19 +26,7 @@ const LocationSection = dynamic(() => import('./components/LocationSection'));
 
 export const revalidate = 600;
 
-export async function generateMetadata() {
-  const metaData: metadataCollection = await contentfulFetch(homeMetaDataQuery);
-  const entry = metaData.metadataCollection.items[0];
-
-  return buildMetadata({
-    title:
-      entry?.title ||
-      'Honeymoon Resort in Wayanad | Luxury Villas with Private Pool',
-    description:
-      entry?.description ||
-      'Stay at a luxury honeymoon resort in Wayanad with private pool villas, forest cottages and mountain views.',
-  });
-}
+export const metadata: Metadata = buildMetadata(PAGE_SEO.home);
 
 export default async function HomePage() {
   // Independent queries, so they run together rather than in series.
@@ -52,6 +44,18 @@ export default async function HomePage() {
 
   return (
     <main>
+      <JsonLd
+        graph={[
+          resortNode,
+          websiteNode,
+          pageNode({
+            path: '/',
+            name: PAGE_SEO.home.title,
+            description: PAGE_SEO.home.description,
+          }),
+          faqNode('/', faqData),
+        ]}
+      />
       <Banner heroData={heroData} />
       <section id="about" style={{ scrollMarginTop: '80px' }}>
         <CommonSection commonSectionData={AboutData} />
