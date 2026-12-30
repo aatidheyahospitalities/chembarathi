@@ -23,7 +23,7 @@ import {
 const PATH = '/honeymoon';
 const TITLE = 'Wayanad Honeymoon Package with Price | Chembarathi Resort';
 const DESCRIPTION =
-  'Plan a honeymoon or anniversary stay at a romantic resort in Wayanad. Two-night prices with GST and breakfast, and how to ask for a candlelight dinner.';
+  'Honeymoon and anniversary stays at a romantic resort in Wayanad. Two-night prices with GST, plus floating breakfast and candlelight dinner on request.';
 const IMAGE = '/pages/infinity-pool-valley.jpg';
 
 export const metadata: Metadata = buildMetadata({
@@ -54,7 +54,7 @@ const faq = toFaq([
   ],
   [
     'What is included?',
-    'Your room, breakfast each morning, GST, parking, the infinity pool and forest walks when the weather allows. Lunch, dinner, decoration and special dinners are extra.',
+    'Your room, breakfast each morning, GST, parking, the infinity pool and forest walks when the weather allows. Lunch, dinner, decoration and special dinners are extra. Ask us about the floating breakfast.',
   ],
   [
     'Which room is better, the pool villa or the jacuzzi suite?',
@@ -65,8 +65,8 @@ const faq = toFaq([
     'Guests have had candlelight dinners here. Message us on WhatsApp with your date and we will confirm it and tell you the cost. The same goes for decoration.',
   ],
   [
-    'Can we get a floating breakfast?',
-    'Breakfast is served at the restaurant. If you would like a floating breakfast in the villa pool, ask us on WhatsApp before you book and we will tell you if we can arrange it for your dates.',
+    'Do you serve a floating breakfast?',
+    'Yes, we can arrange a floating breakfast at Chembarathi. Message us on WhatsApp with your dates before you arrive, and we will confirm the details and the cost. The breakfast included in the room rate is served at the restaurant.',
   ],
   [
     'Can we book an anniversary stay?',
