@@ -222,7 +222,7 @@ export default function Header() {
       className={`site-header fixed top-0 left-0 z-[9999] w-full
         border-b!
         py-[8px]! px-huge-x!
-        xs:!px-[16px] xs:!py-[6px]
+        nav:!px-[32px] xs:!px-[16px] xs:!py-[6px]
 
         ${
           scrolled
@@ -230,12 +230,12 @@ export default function Header() {
             : 'bg-transparent border-transparent!'
         }
 
-        ${menuOpen ? 'xs:!bg-(--surface-primary-800)' : ''}
+        ${menuOpen ? 'nav:!bg-(--surface-primary-800)' : ''}
       `}
     >
       <div className="flex justify-between items-center">
-        {/* WhatsApp icon – mobile left */}
-        <div className="hidden xs:!flex w-[50px] h-[50px] items-center">
+        {/* WhatsApp icon, left on phones and tablets */}
+        <div className="hidden nav:!flex w-[50px] h-[50px] items-center">
           <WhatsAppIcon
             fontSize="small"
             className="text-white cursor-pointer"
@@ -260,7 +260,7 @@ export default function Header() {
             in the centre of the screen. */}
         <button
           onClick={() => setMenuOpen(v => !v)}
-          className="flex flex-col justify-center items-end w-[50px] h-[50px] gap-[6px] xs:!flex hidden"
+          className="flex flex-col justify-center items-end w-[50px] h-[50px] gap-[6px] nav:!flex hidden"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
@@ -278,9 +278,10 @@ export default function Header() {
           />
         </button>
 
-        {/* DESKTOP MENU */}
+        {/* DESKTOP MENU. Needs about 1,240px. Below that the links wrap, then
+            "Book Now" runs off the right edge, so the menu button takes over. */}
         <nav
-          className="xs:!hidden flex gap-(--spacing-padding-huge-x)"
+          className="nav:!hidden flex gap-(--spacing-padding-huge-x)"
           aria-label="Main navigation"
         >
           <div className="flex text-lg-med text-white items-center">
@@ -320,18 +321,17 @@ export default function Header() {
         aria-label="Mobile navigation"
         className={`
           mt-[16px]
-          xs:!flex hidden
+          nav:!flex hidden
           items-center flex-col
           text-white text-lg-med
           absolute top-full left-0 w-full
           bg-(--surface-primary-800)
           transition-all duration-300 ease-out
-          overflow-hidden
           motion-reduce:transition-none
           ${
             menuOpen
-              ? 'max-h-[420px] opacity-100 translate-y-0 pointer-events-auto'
-              : 'max-h-0 opacity-0 -translate-y-2 pointer-events-none'
+              ? 'max-h-[min(420px,calc(100dvh-90px))] overflow-y-auto overscroll-contain opacity-100 translate-y-0 pointer-events-auto'
+              : 'max-h-0 overflow-hidden opacity-0 -translate-y-2 pointer-events-none'
           }
         `}
         aria-hidden={!menuOpen}

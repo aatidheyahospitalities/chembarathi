@@ -142,6 +142,7 @@ module.exports = {
         sm: { max: '640px' }, // ≤ 640px (large phones)
         md: { max: '768px' }, // ≤ 768px (tablets)
         lg: { max: '1024px' }, // ≤ 1024px (small laptops)
+        nav: { max: '1240px' }, // ≤ 1240px (header shows the menu button)
         xl: { max: '1280px' }, // ≤ 1280px (desktops)
         '2xl': { max: '1536px' }, // ≤ 1536px (large screens)
         '3xl': { max: '5920px' }, // ≤ 1920px (extra large screens)
