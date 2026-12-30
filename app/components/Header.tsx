@@ -218,10 +218,11 @@ export default function Header() {
          is always present and only changes colour, so nothing shifts by a
          pixel when it comes and goes. */
       data-visible={headerVisible}
+      data-scrolled={scrolled}
       className={`site-header fixed top-0 left-0 z-[9999] w-full
         border-b!
-        py-[24px]! px-huge-x!
-        xs:!px-[16px] xs:!pt-[16px] xs:!pb-[0px]
+        py-[8px]! px-huge-x!
+        xs:!px-[16px] xs:!py-[6px]
 
         ${
           scrolled
@@ -242,22 +243,24 @@ export default function Header() {
           />
         </div>
 
-        {/* LOGO */}
-        <Link href="/" aria-label="Homepage">
+        {/* LOGO. The artwork is 78 x 40, so the size here keeps that ratio.
+            Any smaller and "Wayanad" and the flower's fine lines are lost. */}
+        <Link href="/" aria-label="Homepage" className="shrink-0">
           <Image
             src="/logo-white.svg"
             alt="Chembarathi Wayanad"
             width={140}
-            height={40}
+            height={72}
             priority
-            style={{ width: '140px', height: '40px', objectFit: 'contain' }}
+            className="block h-[72px]! w-[140px]! xs:!h-[60px] xs:!w-[117px]"
           />
         </Link>
 
-        {/* HAMBURGER */}
+        {/* HAMBURGER. Same 50px box as the WhatsApp icon, which keeps the logo
+            in the centre of the screen. */}
         <button
           onClick={() => setMenuOpen(v => !v)}
-          className="flex flex-col justify-center gap-[6px] xs:!flex hidden"
+          className="flex flex-col justify-center items-end w-[50px] h-[50px] gap-[6px] xs:!flex hidden"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
