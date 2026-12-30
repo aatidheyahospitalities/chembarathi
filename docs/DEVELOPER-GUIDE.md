@@ -1,10 +1,10 @@
-# CLAUDE.md
+# Developer guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+How this repository is put together, for anyone working on the code.
 
 ## Project
 
-Marketing site for Chembarathi Wayanad (a resort). Next.js 16 App Router + React 19, TypeScript, Tailwind CSS v4, content from Contentful via GraphQL. Deployed on Netlify (`netlify.toml`).
+Marketing site for Chembarathi Wayanad (a resort). Next.js 16 App Router + React 19, TypeScript, Tailwind CSS v4, content from Contentful via GraphQL. Deployed on Cloudflare Workers: a push to `master` goes live, and other branches get a preview.
 
 ## Commands
 

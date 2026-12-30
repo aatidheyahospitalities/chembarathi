@@ -28,13 +28,13 @@ export const metadata: Metadata = {
      it twice — "Journal | Chembarathi Wayanad | Chembarathi Wayanad". */
   title: SITE_NAME,
   description:
-    'A luxury boutique resort in Wayanad — private pool villas and forest cottages set in the hills of Kerala.',
+    'A luxury boutique resort in Wayanad with private pool villas and forest cottages, set in the hills of Kerala.',
   icons: {
     icon: '/Icons/Favicon.svg',
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_IN',
     siteName: SITE_NAME,
     url: SITE_URL,
     images: [OG_IMAGE],
@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en-IN" className={figtree.variable}>
       <head>
         <script
           async

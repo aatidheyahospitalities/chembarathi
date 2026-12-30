@@ -22,20 +22,23 @@ import {
 } from '@/app/lib/resort';
 import {
   breadcrumbNode,
+  faqNode,
   pageNode,
   resortNode,
-  stayNodes,
+  stayNode,
 } from '@/app/lib/schema';
 
 const PATH = '/rates';
-const TITLE = 'Chembarathi Wayanad Room Rates and Price per Night';
+const TITLE = 'Chembarathi Wayanad Resort Price, Room Rates and Booking';
 const DESCRIPTION =
-  'Chembarathi Wayanad price list for all six stays, with GST and breakfast. Also see meal times, extra guests, cancellation terms and how to book direct.';
+  'Chembarathi resort price list for all six stays in Wayanad, with GST and breakfast. Ask about weekday offers, see cancellation terms and make a booking.';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
+  image: '/og/rates.jpg',
+  imageAlt: 'Cottage bedroom at Chembarathi with a balcony facing the mountain',
 });
 
 const stays = [...STAY_LIST].sort((a, b) => a.rate - b.rate);
@@ -50,8 +53,8 @@ const faq = toFaq([
     'Yes, the rates on this page are for a room with breakfast. Lunch, snacks and dinner are charged separately.',
   ],
   [
-    'Are there weekday or long-stay offers?',
-    'Offers change through the year. Send us your dates on WhatsApp and we will tell you if one is running.',
+    'Does the resort have weekday offers?',
+    'Weekday and long-stay offers change through the year. Send us your dates on WhatsApp and we will tell you if one is running.',
   ],
   [
     'Can a third person stay in the room?',
@@ -69,9 +72,14 @@ export default function RatesPage() {
       <JsonLd
         graph={[
           resortNode,
-          pageNode({ path: PATH, name: TITLE, description: DESCRIPTION }),
+          pageNode({
+            path: PATH,
+            name: TITLE,
+            description: DESCRIPTION,
+          }),
           breadcrumbNode(PATH, 'Room rates'),
-          ...stays.flatMap(stayNodes),
+          faqNode(PATH, faq),
+          ...stays.map(stay => stayNode(stay)),
         ]}
       />
 
@@ -80,7 +88,7 @@ export default function RatesPage() {
           as="h1"
           eyebrow="Rates"
           title="Chembarathi Wayanad Room Rates"
-          description={`Rooms at Chembarathi Wayanad cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST, with breakfast. That is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))} in total. The booking page always has the rate for your dates.`}
+          description={`Rooms at Chembarathi, a boutique resort in Wayanad, cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST, with breakfast. That is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))} in total. The booking page always has the rate for your dates.`}
         >
           <ActionLinks topic="room rates" />
         </SectionHeading>

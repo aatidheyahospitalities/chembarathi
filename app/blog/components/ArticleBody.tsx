@@ -38,6 +38,11 @@ export default function ArticleBody({
       [MARKS.BOLD]: text => <strong>{text}</strong>,
     },
     renderNode: {
+      /* The masthead already has the page's one `h1`, so a "Heading 1" in the
+         article is a section heading. Styled to look the same as before. */
+      [BLOCKS.HEADING_1]: (_node, children) => (
+        <h2 className="article-heading-1">{children}</h2>
+      ),
       [BLOCKS.EMBEDDED_ASSET]: node => {
         const asset = assets.get(node.data?.target?.sys?.id);
         if (!asset?.url) return null;

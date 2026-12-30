@@ -55,7 +55,7 @@ export default function commonSection({
             >
               <Image
                 src={img.url}
-                alt="Gallery Image"
+                alt={`Chembarathi Wayanad: ${title}, photo ${index + 1}`}
                 className="object-cover rounded"
                 fill
                 loading="eager"

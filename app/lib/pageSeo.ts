@@ -10,13 +10,15 @@ export const PAGE_SEO = {
     path: '',
     title: 'Honeymoon and Boutique Resort in Wayanad | Chembarathi',
     description:
-      'Chembarathi is a boutique honeymoon resort in Vaduvanchal, Wayanad, with a private pool villa, jacuzzi suite, forest cottages and an infinity pool.',
+      'Chembarathi Wayanad is a boutique resort and honeymoon stay in Vaduvanchal, with a private pool villa, jacuzzi suite, forest cottages and infinity pool.',
   },
   about: {
     path: '/about',
     title: 'About Chembarathi Wayanad Boutique Resort, Kerala',
     description:
       'The story of Chembarathi, a boutique resort built into the forest at Vaduvanchal, Wayanad, with timber cottages, a pool villa and valley views.',
+    image: '/og/forest-mountain-view-cottages.jpg',
+    imageAlt: 'Timber cottage on stilts in the forest at Chembarathi',
   },
   experience: {
     path: '/experience',
@@ -29,12 +31,17 @@ export const PAGE_SEO = {
     title: 'Chembarathi Wayanad Photos: Rooms, Pool and Forest',
     description:
       'Photos of Chembarathi in Wayanad: the private pool villa, honeymoon suite, forest cottages, infinity pool and the hills around Vaduvanchal.',
+    image: '/og/gallery.jpg',
+    imageAlt:
+      'Infinity pool and timber deck at Chembarathi seen from above, in the forest',
   },
   contact: {
     path: '/contact',
     title: 'Chembarathi Wayanad Contact Number and Booking',
     description:
-      'Call or WhatsApp Chembarathi Wayanad on +91 88918 88818 for availability, room rates and bookings. We are at Kadassery, Vaduvanchal, Wayanad 673581.',
+      'Chembarathi Wayanad contact number: +91 88918 88818. Call or WhatsApp for room rates and booking. We are at Kadassery, Vaduvanchal, Wayanad 673581.',
+    image: '/og/location.jpg',
+    imageAlt: 'Chembarathi sign and stone path at dusk',
   },
   blog: {
     path: '/blog',

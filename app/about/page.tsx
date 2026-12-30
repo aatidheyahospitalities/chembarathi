@@ -37,7 +37,7 @@ export default async function AboutPage() {
           faqNode(PAGE_SEO.about.path, faqData),
         ]}
       />
-      <ValueSection commonSectionData={ecosystem} />
+      <ValueSection commonSectionData={ecosystem} headingLevel="h1" />
       <FeatureSection sectionData={connection} />
       <ValueSection commonSectionData={awwwards} />
       <FaqSection {...faqData} />

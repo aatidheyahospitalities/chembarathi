@@ -13,18 +13,24 @@ import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
 import { STAYS, rupees } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
+import {
+  breadcrumbNode,
+  faqNode,
+  pageNode,
+  resortNode,
+} from '@/app/lib/schema';
 
 const PATH = '/infinity-pool';
 const TITLE = 'Infinity Pool Resort in Wayanad | Chembarathi';
 const DESCRIPTION =
-  'Chembarathi in Wayanad has an infinity pool facing a forested valley, open to all staying guests. See photos, pool rules and the rooms with a pool view.';
-const IMAGE = '/pages/infinity-pool-valley.jpg';
+  'Chembarathi is a resort in Wayanad with an infinity pool facing a forested valley, open to all guests, and a villa with its own pool. Photos and pool rules.';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
+  image: '/og/infinity-pool.jpg',
+  imageAlt: 'Infinity pool at Chembarathi with the forested valley behind it',
 });
 
 const faq = toFaq([
@@ -60,9 +66,10 @@ export default function InfinityPoolPage() {
             path: PATH,
             name: TITLE,
             description: DESCRIPTION,
-            image: IMAGE,
+            image: '/gallery/masonry/10.jpg',
           }),
           breadcrumbNode(PATH, 'Infinity pool'),
+          faqNode(PATH, faq),
         ]}
       />
 
@@ -71,6 +78,7 @@ export default function InfinityPoolPage() {
         title="Infinity Pool Resort in Wayanad"
         description="A shared pool facing a forested valley, open to everyone staying with us."
         image="/gallery/masonry/10.jpg"
+        imageAlt="Infinity pool at Chembarathi at dusk, with the mountain beyond"
         topic="the infinity pool and the rooms near it"
       />
 

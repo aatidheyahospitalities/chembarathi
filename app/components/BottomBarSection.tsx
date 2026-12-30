@@ -1,5 +1,7 @@
 'use client';
 
+import type { MouseEvent, ReactNode } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTransitionRouter } from './PageTransition';
 import {
@@ -7,54 +9,40 @@ import {
   navigateWithScrollReset,
   getPolicyFooterHref,
 } from '../policy/utils';
-import { BOOKING_ENGINE_URL, ROOM_TYPES } from '../lib/rooms';
+import { BOOKING_ENGINE_URL, RESORT } from '../lib/resort';
+import { SITE_MAP_PATH, SITE_SECTIONS } from '../lib/sitePages';
+
+type FooterLink = { label: string; href: string };
+
+const BOOK_ONLINE: FooterLink = {
+  label: 'Book Online',
+  href: BOOKING_ENGINE_URL,
+};
+
+const VISIT_LINKS: FooterLink[] = [
+  { label: RESORT.phoneDisplay, href: RESORT.phoneHref },
+  { label: 'Get Directions', href: RESORT.directionsUrl },
+  BOOK_ONLINE,
+  { label: 'Site Map', href: SITE_MAP_PATH },
+];
+
+const POLICY_LABELS = [
+  'Privacy Policy',
+  'Terms & Conditions',
+  'Cancellation Policy',
+];
+
+/** A click that should open a new tab is left to the browser. */
+const isPlainClick = (event: MouseEvent) =>
+  event.button === 0 &&
+  !event.metaKey &&
+  !event.ctrlKey &&
+  !event.shiftKey &&
+  !event.altKey;
 
 export default function BottomBarSection() {
   const router = useTransitionRouter();
   const pathname = usePathname();
-
-  const items = [
-    {
-      title: 'Cottages',
-      // Names come from `app/lib/rooms.ts`, the same list the accommodation
-      // slider renders, so the two cannot name a room differently again.
-      subItems: ['Cottages & Suites', ...ROOM_TYPES.map(room => room.name)],
-    },
-    {
-      title: 'Quick Links',
-      subItems: [
-        'Home',
-        'About',
-        'Experience',
-        'Amenities',
-        'Gallery',
-        'Blog',
-        'Book',
-        'Contact',
-      ],
-    },
-    {
-      title: 'Engagement',
-      subItems: ['Reviews', 'Testimonials', 'Careers', 'Partner with Us'],
-    },
-  ];
-
-  const routeMap: Record<string, string> = {
-    Home: '/',
-    About: '/about',
-    Experience: '/experience',
-    Amenities: '/amenities',
-    Gallery: '/gallery',
-    Blog: '/blog',
-    Book: '/book',
-    Contact: '/contact',
-    Reviews: '/reviews',
-    Testimonials: '/testimonials',
-    Careers: '/careers',
-    'Partner with Us': '/partner',
-    'Cottages & Suites': BOOKING_ENGINE_URL,
-    ...Object.fromEntries(ROOM_TYPES.map(room => [room.name, room.href])),
-  };
 
   return (
     <footer dir="ltr" className="flex flex-col">
@@ -85,16 +73,30 @@ export default function BottomBarSection() {
 
       {/* Links */}
       <div className="flex flex-col section-wrapper gap-(--spacing-padding-10x)! xs:!gap-(--spacing-padding-8x)!">
-        <nav className="flex gap-[52px] justify-between xs:!flex-col">
-          {items.map(item => (
-            <ListItem
-              key={item.title}
-              title={item.title}
-              subItems={item.subItems}
-              routeMap={routeMap}
-              pathname={pathname}
-            />
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-4 gap-[52px] md:!grid-cols-2 xs:!grid-cols-1"
+        >
+          {SITE_SECTIONS.map(section => (
+            <Column key={section.title} title={section.title}>
+              {section.pages.map(({ label, href }) => (
+                <FooterItem key={label} label={label} href={href} />
+              ))}
+            </Column>
           ))}
+
+          <Column title="Visit Us">
+            <li
+              className="text-lg-regular"
+              style={{ color: 'var(--typography-color-secondary-700)' }}
+            >
+              {RESORT.name}, {RESORT.street}, Wayanad, {RESORT.region}{' '}
+              {RESORT.postalCode}
+            </li>
+            {VISIT_LINKS.map(link => (
+              <FooterItem key={link.label} {...link} />
+            ))}
+          </Column>
         </nav>
 
         <span
@@ -118,26 +120,25 @@ export default function BottomBarSection() {
           </span>
 
           <div className="flex gap-12 xs:!gap-[12px] xs:!flex-col">
-            {[
-              'Privacy Policy',
-              'Terms & Conditions',
-              'Cancellation Policy',
-            ].map(text => (
-              <button
-                key={text}
-                onClick={() =>
-                  void navigateToPolicyLink(
-                    getPolicyFooterHref(text),
-                    router,
-                    pathname
-                  )
-                }
-                className="text-xl-regular xs:!text-md-regular text-left cursor-pointer hover:opacity-70 transition"
-                style={{ color: 'var(--typography-color-primary-400)' }}
-              >
-                {text}
-              </button>
-            ))}
+            {POLICY_LABELS.map(label => {
+              const href = getPolicyFooterHref(label);
+
+              return (
+                <Link
+                  key={label}
+                  href={href}
+                  onClick={event => {
+                    if (!isPlainClick(event)) return;
+                    event.preventDefault();
+                    void navigateToPolicyLink(href, router, pathname);
+                  }}
+                  className="text-xl-regular xs:!text-md-regular text-left cursor-pointer hover:opacity-70 transition"
+                  style={{ color: 'var(--typography-color-primary-400)' }}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -145,21 +146,12 @@ export default function BottomBarSection() {
   );
 }
 
-function ListItem({
+function Column({
   title,
-  subItems,
-  routeMap,
-  pathname,
-}: {
-  title: string;
-  subItems: string[];
-  routeMap: Record<string, string>;
-  pathname: string;
-}) {
-  const router = useTransitionRouter();
-
+  children,
+}: Readonly<{ title: string; children: ReactNode }>) {
   return (
-    <div className="flex flex-col gap-(--spacing-padding-3x) flex-1">
+    <div className="flex flex-col gap-(--spacing-padding-3x)">
       <h3
         className="text-lg-regular uppercase"
         style={{ color: 'var(--typography-color-primary-400)' }}
@@ -167,28 +159,59 @@ function ListItem({
         {title}
       </h3>
 
-      <ul className="flex flex-col gap-(--spacing-padding-2x)">
-        {subItems.map(subItem => (
-          <li key={subItem}>
-            <button
-              onClick={() => {
-                const href = routeMap[subItem] || '/';
-
-                if (href.startsWith('http')) {
-                  window.open(href, '_blank', 'noopener,noreferrer');
-                  return;
-                }
-
-                void navigateWithScrollReset(href, router, pathname);
-              }}
-              className="text-lg-regular text-left cursor-pointer hover:opacity-70 transition"
-              style={{ color: 'var(--typography-color-secondary-700)' }}
-            >
-              {subItem}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <ul className="flex flex-col gap-(--spacing-padding-2x)">{children}</ul>
     </div>
+  );
+}
+
+function FooterItem({ label, href }: Readonly<FooterLink>) {
+  const router = useTransitionRouter();
+  const pathname = usePathname();
+  const className =
+    'text-lg-regular text-left cursor-pointer hover:opacity-70 transition';
+  const style = { color: 'var(--typography-color-secondary-700)' };
+
+  if (!href.startsWith('/')) {
+    const newTab = href.startsWith('http');
+
+    return (
+      <li>
+        <a
+          href={href}
+          {...(newTab && { target: '_blank', rel: 'noopener noreferrer' })}
+          className={className}
+          style={style}
+        >
+          {label}
+        </a>
+      </li>
+    );
+  }
+
+  return (
+    <li>
+      <Link
+        href={href}
+        onClick={event => {
+          if (!isPlainClick(event)) return;
+          event.preventDefault();
+
+          /* Already on the page: only the section changes, and the page's own
+             `ScrollToHash` listens for that. */
+          const [path, hash] = href.split('#');
+          if (hash && path === pathname) {
+            window.history.pushState(null, '', href);
+            window.dispatchEvent(new Event('hashchange'));
+            return;
+          }
+
+          void navigateWithScrollReset(href, router, pathname);
+        }}
+        className={className}
+        style={style}
+      >
+        {label}
+      </Link>
+    </li>
   );
 }

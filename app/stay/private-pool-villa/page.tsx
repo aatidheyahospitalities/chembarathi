@@ -22,15 +22,16 @@ import {
 } from '@/app/lib/resort';
 import {
   breadcrumbNode,
+  faqNode,
   pageNode,
   resortNode,
-  stayNodes,
+  stayNode,
 } from '@/app/lib/schema';
 
 const PATH = '/stay/private-pool-villa';
-const TITLE = 'Private Pool Villa in Wayanad | Chembarathi, Vaduvanchal';
+const TITLE = 'Private Pool Villa in Wayanad | Chembarathi Resort';
 const DESCRIPTION =
-  'A private pool villa in Wayanad for couples, with a pool that opens off the bedroom. See photos, what is included, and the price with GST. Book direct.';
+  'A private pool villa for couples and honeymoons at Chembarathi, Vaduvanchal, Wayanad. See photos, what is included and the price with GST.';
 
 const villa = STAYS.villa;
 const total = rupees(withGst(villa.rate));
@@ -39,8 +40,9 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
-  image: villa.image,
-  imageAlt: villa.imageAlt,
+  image: '/og/private-pool-villa.jpg',
+  imageAlt:
+    'Private Pool Villa bedroom with glass doors open to the garden deck',
 });
 
 const faq = toFaq([
@@ -77,9 +79,11 @@ export default function PrivatePoolVillaPage() {
             name: TITLE,
             description: DESCRIPTION,
             image: villa.image,
+            mainEntity: PATH + '#room',
           }),
           breadcrumbNode(PATH, villa.name),
-          ...stayNodes(villa),
+          faqNode(PATH, faq),
+          stayNode(villa, ROOM_AMENITIES),
         ]}
       />
 
@@ -88,13 +92,14 @@ export default function PrivatePoolVillaPage() {
         title="Private Pool Villa in Wayanad"
         description="A villa for two in Vaduvanchal, with a pool outside the bedroom that nobody else uses."
         image="/Rooms/Private Pool Villa.jpg"
+        imageAlt="Private Pool Villa bedroom with glass doors to the garden deck"
         topic="the Private Pool Villa"
       />
 
       <Section
         eyebrow="Facts"
         title="The villa at a glance"
-        description={`The Private Pool Villa at Chembarathi is a stay for two in Vaduvanchal, Wayanad, with a pool used only by the guests in the villa. It costs ${rupees(villa.rate)} a night plus GST (${total} in total), with breakfast.`}
+        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad. Its Private Pool Villa is a stay for two, with a pool used only by the guests in the villa. It costs ${rupees(villa.rate)} a night plus GST (${total} in total), with breakfast.`}
       >
         <FactsTable
           caption="Private Pool Villa facts"

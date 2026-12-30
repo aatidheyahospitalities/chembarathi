@@ -1,12 +1,22 @@
 /** The related-page links, so a page only has to name the ones it wants. */
 const PAGES = {
+  areas: {
+    label: 'Resorts in Wayanad',
+    href: '/resorts-in-wayanad',
+    note: 'Which area to stay in, and what to ask',
+  },
+  villa: {
+    label: 'Private Pool Villa',
+    href: '/stay/private-pool-villa',
+    note: 'A pool of your own, for two',
+  },
   rates: {
     label: 'Room rates',
     href: '/rates',
     note: 'All six stays, with GST and breakfast',
   },
   honeymoon: {
-    label: 'Honeymoon',
+    label: 'Honeymoon resort',
     href: '/honeymoon',
     note: 'Two-night totals and what to arrange',
   },

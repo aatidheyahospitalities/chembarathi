@@ -43,8 +43,7 @@ export default function MasonryGallery({
   if (images.length === 0) {
     return (
       <p className="text-body-lg text-(--typography-color-secondary-500)">
-        No images found in {galleryConfig.sourceDir}. Drop image files into that
-        folder and they will appear here automatically.
+        Photos are on their way. Please check back soon.
       </p>
     );
   }

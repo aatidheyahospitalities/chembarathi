@@ -30,7 +30,7 @@ export default function LocationSection() {
       <SectionHeading
         eyebrow="Location"
         title="Finding Your Way Here"
-        description="Set in the hills above Wayanad, deep enough into the forest to feel remote and close enough to reach comfortably. We are happy to arrange a pickup — just ask when you book."
+        description="Set in the hills above Wayanad, deep enough into the forest to feel remote and close enough to reach comfortably. We are happy to arrange a pickup, just ask when you book."
       >
         <CommonLinkButton
           text="Get Directions"

@@ -30,6 +30,8 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
+  image: '/og/couples.jpg',
+  imageAlt: 'Stone path leading to a timber cottage in the forest',
 });
 
 const faq = toFaq([
@@ -66,7 +68,12 @@ export default function CouplesPolicyPage() {
       <JsonLd
         graph={[
           resortNode,
-          pageNode({ path: PATH, name: TITLE, description: DESCRIPTION }),
+          pageNode({
+            path: PATH,
+            name: TITLE,
+            description: DESCRIPTION,
+            image: '/gallery/masonry/3.jpg',
+          }),
           breadcrumbNode(PATH, 'Couples and house rules'),
           faqNode(PATH, faq),
         ]}

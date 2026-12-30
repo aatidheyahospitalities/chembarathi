@@ -5,14 +5,7 @@
  * so it deliberately contains no browser- or node-only imports.
  */
 export const galleryConfig = {
-  /**
-   * Folder scanned for images, relative to the project root.
-   * Everything dropped in here is picked up automatically — see
-   * `discoverGalleryImages.ts`.
-   */
-  sourceDir: 'public/gallery/masonry',
-
-  /** Public URL prefix that `sourceDir` is served from. */
+  /** Public URL prefix the photos are served from. */
   publicPath: '/gallery/masonry',
 
   /**
@@ -65,7 +58,4 @@ export const galleryConfig = {
 
   /** Aspect ratio used when an image's dimensions can't be read. */
   fallbackAspectRatio: 3 / 4,
-
-  /** Used to build alt text for images whose filename carries no meaning. */
-  altFallbackPrefix: 'Chembarathi gallery photo',
 } as const;

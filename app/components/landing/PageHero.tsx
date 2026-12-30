@@ -8,12 +8,14 @@ export default function PageHero({
   title,
   description,
   image,
+  imageAlt,
   topic,
 }: Readonly<{
   eyebrow: string;
   title: string;
   description: string;
   image: string;
+  imageAlt: string;
   /** Completes "I would like to know more about …" in the WhatsApp message. */
   topic: string;
 }>) {
@@ -21,7 +23,7 @@ export default function PageHero({
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <Image
         src={image}
-        alt=""
+        alt={imageAlt}
         fill
         priority
         sizes="100vw"

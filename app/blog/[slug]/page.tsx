@@ -8,8 +8,10 @@ import ArticleHero from '../components/ArticleHero';
 import ArticleMasthead from '../components/ArticleMasthead';
 import RelatedPosts from '../components/RelatedPosts';
 import StickyRail from '../components/StickyRail';
+import RelatedPages from '../../components/landing/RelatedPages';
+import { pageLinks } from '../../components/landing/links';
 import JsonLd from '../../components/JsonLd';
-import { OG_IMAGE } from '../../lib/metadata';
+import { OG_IMAGE, ROBOTS } from '../../lib/metadata';
 import { breadcrumbNode, RESORT_ID, resortNode } from '../../lib/schema';
 import {
   assetAlt,
@@ -58,9 +60,10 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
+    robots: ROBOTS,
     openGraph: {
       type: 'article',
-      locale: 'en_US',
+      locale: 'en_IN',
       url,
       siteName: 'Chembarathi Wayanad',
       title,
@@ -149,6 +152,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
       </article>
 
+      <RelatedPages links={pageLinks('honeymoon', 'villa', 'rates')} />
       <RelatedPosts posts={relatedPosts} />
     </main>
   );

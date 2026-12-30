@@ -14,7 +14,7 @@ import { RESORT } from '@/app/lib/resort';
 import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
 
 const PATH = '/reviews';
-const TITLE = 'Chembarathi Wayanad Reviews from Guests';
+const TITLE = 'Chembarathi Wayanad Resort Reviews and Guest Ratings';
 const DESCRIPTION =
   'Read Chembarathi Wayanad reviews from guests, see the Google and Tripadvisor scores with dates, and find links to the review sites.';
 
@@ -22,6 +22,9 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
+  image: '/og/reviews.jpg',
+  imageAlt:
+    'Cottage bedroom at Chembarathi with a timber ceiling and warm lighting',
 });
 
 const SCORES_CHECKED = '28 December 2026';
@@ -73,7 +76,11 @@ export default function ReviewsPage() {
       <JsonLd
         graph={[
           resortNode,
-          pageNode({ path: PATH, name: TITLE, description: DESCRIPTION }),
+          pageNode({
+            path: PATH,
+            name: TITLE,
+            description: DESCRIPTION,
+          }),
           breadcrumbNode(PATH, 'Guest reviews'),
         ]}
       />

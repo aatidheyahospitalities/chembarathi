@@ -7,14 +7,9 @@ import { PAGE_SEO } from '../lib/pageSeo';
 import { breadcrumbNode, pageNode, resortNode } from '../lib/schema';
 import MasonryGallery from '../components/gallery/MasonryGallery';
 import { applyDevRepeat } from '../lib/gallery/devRepeat';
-import { discoverGalleryImages } from '../lib/gallery/discoverGalleryImages';
+import { GALLERY_IMAGES } from '../lib/gallery/images';
 
-/**
- * Rendered once at build time. The image list comes from the filesystem, which
- * is available during the build but not necessarily inside the deployed
- * serverless function, so this page must not be re-rendered at request time.
- * Adding images therefore takes a rebuild (or just a dev-server refresh).
- */
+/** The photo list is in `lib/gallery/images.ts`, so nothing is fetched. */
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.gallery);
@@ -30,16 +25,14 @@ const GALLERY_TITLE = 'Moments at Chembarathi';
  * cottages, Wayanad, Kerala — without either reading like a keyword list.
  */
 const GALLERY_DESCRIPTION =
-  'A closer look at the estate — private pool villas and forest cottages, ' +
+  'A closer look at the estate: private pool villas and forest cottages, ' +
   'misted mornings over the Wayanad hills, and the unhurried evenings in ' +
   'between. Every photograph was taken here in Kerala, on the grounds at ' +
   'Chembarathi, exactly as you will find it.';
 
-export default async function GalleryPage() {
-  const images = await discoverGalleryImages();
-
+export default function GalleryPage() {
   // TEMPORARY: pads the gallery out for testing. See devRepeat.ts.
-  const items = applyDevRepeat(images);
+  const items = applyDevRepeat(GALLERY_IMAGES);
 
   return (
     // `pt-20` belongs on the outer element, not on the `section-wrapper`: put
@@ -53,6 +46,7 @@ export default async function GalleryPage() {
             path: PAGE_SEO.gallery.path,
             name: PAGE_SEO.gallery.title,
             description: PAGE_SEO.gallery.description,
+            image: '/gallery/masonry/8.jpg',
             type: 'ImageGallery',
           }),
           breadcrumbNode(PAGE_SEO.gallery.path, 'Gallery'),
