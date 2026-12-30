@@ -4,6 +4,9 @@ export type ValueSection = {
   ctaLabel: string;
   eyebrow: string;
   image: string;
+  imageAlt: string;
+  /** `h1` when this section opens a page that has no other `h1`. */
+  headingLevel: 'h1' | 'h2';
   showCtaLabel: boolean;
   ctaUrl: string;
 };

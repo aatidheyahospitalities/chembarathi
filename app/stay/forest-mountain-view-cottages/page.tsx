@@ -16,15 +16,16 @@ import { buildMetadata } from '@/app/lib/metadata';
 import { RATES_CHECKED, STAYS, rupees, withGst } from '@/app/lib/resort';
 import {
   breadcrumbNode,
+  faqNode,
   pageNode,
   resortNode,
-  stayNodes,
+  stayNode,
 } from '@/app/lib/schema';
 
 const PATH = '/stay/forest-mountain-view-cottages';
-const TITLE = 'Mountain and Forest View Cottages in Wayanad | Chembarathi';
+const TITLE = 'Forest Resort Cottages in Wayanad with Mountain View';
 const DESCRIPTION =
-  'Compare four cottages in Wayanad: mountain view, pool and mountain view, forest view and lawn view. Photos, guests and prices with GST and breakfast.';
+  'Stay at a forest resort in Wayanad, close to nature. Compare four cottages with mountain, pool, forest or lawn views, and see prices with GST and breakfast.';
 
 const { poolMountain, mountain, forest, lawn } = STAYS;
 const cottages = [mountain, poolMountain, forest, lawn];
@@ -40,8 +41,8 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
-  image: '/pages/cottage-stone-path.jpg',
-  imageAlt: 'Stone path leading to a timber cottage in the forest',
+  image: '/og/forest-mountain-view-cottages.jpg',
+  imageAlt: 'Timber cottage on stilts in the forest at Chembarathi',
 });
 
 const faq = toFaq([
@@ -79,7 +80,8 @@ export default function CottagesPage() {
             image: '/pages/cottage-stone-path.jpg',
           }),
           breadcrumbNode(PATH, 'Forest and mountain view cottages'),
-          ...cottages.flatMap(stayNodes),
+          faqNode(PATH, faq),
+          ...cottages.map(stayNode),
         ]}
       />
 
@@ -89,13 +91,14 @@ export default function CottagesPage() {
         title="Forest and Mountain View Cottages in Wayanad"
         description="Compare the four cottages by view, size of group and price."
         image="/cottages/premium-cottage-mountain-view.jpg"
+        imageAlt="Timber cottage on stilts among the trees at Chembarathi"
         topic="the cottages"
       />
 
       <Section
         eyebrow="Compare"
         title="The four cottages"
-        description={`Chembarathi has four cottage types in Vaduvanchal, Wayanad. They cost ${rupees(lawn.rate)} to ${rupees(poolMountain.rate)} a night plus GST, with breakfast. Pick a Premium Cottage for the mountain view, or a Deluxe Cottage for the forest or the lawn.`}
+        description={`Chembarathi is a forest resort in Vaduvanchal, Wayanad, with four cottage types for a quiet stay in nature. They cost ${rupees(lawn.rate)} to ${rupees(poolMountain.rate)} a night plus GST, with breakfast. Pick a Premium Cottage for the mountain view, or a Deluxe Cottage for the forest or the lawn.`}
       >
         <DataTable
           caption="Cottages compared"

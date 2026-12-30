@@ -52,6 +52,7 @@ export default function ContactPage() {
             path: PAGE_SEO.contact.path,
             name: PAGE_SEO.contact.title,
             description: PAGE_SEO.contact.description,
+            image: PAGE_SEO.contact.image,
             type: 'ContactPage',
           }),
           breadcrumbNode(PAGE_SEO.contact.path, 'Contact'),

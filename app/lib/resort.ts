@@ -48,6 +48,10 @@ export type Stay = {
   image: string;
   imageAlt: string;
   path: string;
+  /** One sentence for the structured data. */
+  summary: string;
+  /** What this room has that the others do not. */
+  features: string[];
 };
 
 const COTTAGES = '/stay/forest-mountain-view-cottages';
@@ -62,6 +66,9 @@ export const STAYS: Record<StayKey, Stay> = {
     imageAlt:
       'Bedroom of the Private Pool Villa with sliding glass doors open to the deck',
     path: '/stay/private-pool-villa',
+    summary:
+      'A private pool villa for couples in Vaduvanchal, Wayanad, with a pool used only by the guests in the villa.',
+    features: ['Private pool'],
   },
   suite: {
     key: 'suite',
@@ -72,6 +79,9 @@ export const STAYS: Record<StayKey, Stay> = {
     imageAlt:
       'Four-poster bed in the Honeymoon Suite, beside glass doors to the deck',
     path: '/stay/honeymoon-suite-jacuzzi',
+    summary:
+      'A honeymoon suite in Vaduvanchal, Wayanad, with its own jacuzzi and a four-poster bed.',
+    features: ['Private jacuzzi', 'Four-poster bed'],
   },
   poolMountain: {
     key: 'poolMountain',
@@ -82,6 +92,9 @@ export const STAYS: Record<StayKey, Stay> = {
     imageAlt:
       'Raised balcony with wooden chairs, seen through the trees at Chembarathi',
     path: `${COTTAGES}#pool-and-mountain-view`,
+    summary:
+      'A forest cottage in Vaduvanchal, Wayanad, with the shared infinity pool and the mountain in view.',
+    features: ['Mountain view', 'View of the infinity pool'],
   },
   mountain: {
     key: 'mountain',
@@ -92,6 +105,9 @@ export const STAYS: Record<StayKey, Stay> = {
     imageAlt:
       'Premium Cottage bedroom looking out past the balcony to the mountain',
     path: `${COTTAGES}#mountain-view`,
+    summary:
+      'A cottage in Vaduvanchal, Wayanad, with a balcony facing the mountain.',
+    features: ['Mountain view'],
   },
   forest: {
     key: 'forest',
@@ -101,6 +117,9 @@ export const STAYS: Record<StayKey, Stay> = {
     image: '/Rooms/Deluxe Cottage with Forest View.jpg',
     imageAlt: 'Deluxe Cottage bedroom with a timber ceiling and warm lighting',
     path: `${COTTAGES}#forest-view`,
+    summary:
+      'A timber-lined cottage in Vaduvanchal, Wayanad, on the forest side of the resort.',
+    features: ['Forest view'],
   },
   lawn: {
     key: 'lawn',
@@ -110,6 +129,9 @@ export const STAYS: Record<StayKey, Stay> = {
     image: '/pages/forest-steps.jpg',
     imageAlt: 'Stone steps beside the lawn at Chembarathi',
     path: `${COTTAGES}#lawn-view`,
+    summary:
+      'A cottage in Vaduvanchal, Wayanad, looking onto the garden and lawn.',
+    features: ['Garden view'],
   },
 };
 

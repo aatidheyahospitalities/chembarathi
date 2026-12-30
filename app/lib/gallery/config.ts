@@ -66,6 +66,26 @@ export const galleryConfig = {
   /** Aspect ratio used when an image's dimensions can't be read. */
   fallbackAspectRatio: 3 / 4,
 
+  /** What each photo shows. Add a line here when a new photo goes in. */
+  altText: {
+    '1.jpg':
+      'Guest standing by a private pool with a green wall at Chembarathi',
+    '2.jpg': 'Outdoor brick washroom beside a boulder and stone path',
+    '3.jpg': 'Timber cottage on stilts in the forest at Chembarathi Wayanad',
+    '4.jpg': 'Thatched roof and garden path at Chembarathi Wayanad',
+    '5.jpg': 'Four-poster bed in the Honeymoon Suite at Chembarathi Wayanad',
+    '6.jpg': 'Cottage in the misty forest at Chembarathi Wayanad',
+    '7.jpg': 'Private pool villa from above at night, surrounded by forest',
+    '8.jpg': 'Infinity pool and timber deck in the Wayanad forest, from above',
+    '9.jpg': 'Chembarathi sign and stone path at dusk in Vaduvanchal, Wayanad',
+    '10.jpg':
+      'Infinity pool at dusk with the mountain beyond, Chembarathi Wayanad',
+    'HoneymoonSuite.JPG': 'Honeymoon Suite with Jacuzzi at Chembarathi Wayanad',
+    'PremiumCottage.JPG':
+      'Premium Cottage bedroom with a mountain view balcony, Chembarathi Wayanad',
+    'PrivatePoolVilla.JPG': 'Private Pool Villa bedroom at Chembarathi Wayanad',
+  } as Record<string, string>,
+
   /** Used to build alt text for images whose filename carries no meaning. */
   altFallbackPrefix: 'Chembarathi gallery photo',
 } as const;

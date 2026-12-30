@@ -4,10 +4,12 @@ import {
   LOWEST_RATE,
   RESORT,
   ROOM_AMENITIES,
+  STAY_LIST,
   rupees,
+  withGst,
   type Stay,
 } from './resort';
-import { SITE_NAME, SITE_URL } from './metadata';
+import { OG_IMAGE, SITE_NAME, SITE_URL } from './metadata';
 import type { FaqItemType } from './type';
 
 /**
@@ -24,6 +26,9 @@ export const RESORT_ID = `${SITE_URL}/#resort`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const absolute = (path: string) => `${SITE_URL}${encodeURI(path)}`;
+
+const roomIdFor = (stay: Stay) =>
+  `${SITE_URL}${stay.path}${stay.path.includes('#') ? '' : '#room'}`;
 
 const amenity = (name: string): Node => ({
   '@type': 'LocationFeatureSpecification',
@@ -44,12 +49,12 @@ export const resortNode: Node = {
     absolute('/cottages/private-pool-villa.jpg'),
     absolute('/cottages/honeymoon-suite-jacuzzi.jpg'),
   ],
-  logo: absolute('/logo-white.svg'),
+  logo: absolute('/logo.png'),
   telephone: RESORT.phoneE164,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: RESORT.street,
-    addressLocality: 'Wayanad',
+    streetAddress: 'Kadassery',
+    addressLocality: 'Vaduvanchal, Wayanad',
     addressRegion: RESORT.region,
     postalCode: RESORT.postalCode,
     addressCountry: 'IN',
@@ -64,7 +69,7 @@ export const resortNode: Node = {
   checkoutTime: '11:00',
   petsAllowed: false,
   currenciesAccepted: 'INR',
-  priceRange: `${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST`,
+  priceRange: `${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus 18% GST`,
   amenityFeature: [
     'Infinity pool',
     'Restaurant',
@@ -72,6 +77,27 @@ export const resortNode: Node = {
     'Garden',
     'Forest walks',
   ].map(amenity),
+  audience: ['Couples', 'Honeymooners', 'Families'].map(audienceType => ({
+    '@type': 'Audience',
+    audienceType,
+  })),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'reservations',
+    telephone: RESORT.phoneE164,
+    url: `${SITE_URL}/contact`,
+  },
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: BOOKING_ENGINE_URL,
+    result: { '@type': 'LodgingReservation', name: 'Room booking' },
+  },
+  containsPlace: STAY_LIST.map(stay => ({
+    '@type': 'HotelRoom',
+    '@id': roomIdFor(stay),
+    name: stay.name,
+    url: `${SITE_URL}${stay.path}`,
+  })),
   sameAs: [
     RESORT.mapUrl,
     'https://www.instagram.com/chembarathiwayanad',
@@ -86,6 +112,7 @@ export const websiteNode: Node = {
   '@id': WEBSITE_ID,
   url: SITE_URL,
   name: SITE_NAME,
+  alternateName: [RESORT.name, 'Chembarathi Resort'],
   inLanguage: 'en-IN',
   publisher: { '@id': RESORT_ID },
 };
@@ -95,7 +122,10 @@ type PageInput = {
   name: string;
   description: string;
   type?: string;
+  /** The page's main picture. Defaults to the site's sharing picture. */
   image?: string;
+  /** Path and hash of the node this page is mostly about. */
+  mainEntity?: string;
 };
 
 export function pageNode({
@@ -103,7 +133,8 @@ export function pageNode({
   name,
   description,
   type = 'WebPage',
-  image,
+  image = OG_IMAGE.url,
+  mainEntity,
 }: PageInput): Node {
   const url = `${SITE_URL}${path}`;
 
@@ -121,9 +152,9 @@ export function pageNode({
       url: SITE_URL,
     },
     about: { '@id': RESORT_ID },
-    ...(image && {
-      primaryImageOfPage: { '@type': 'ImageObject', url: absolute(image) },
-    }),
+    primaryImageOfPage: { '@type': 'ImageObject', url: absolute(image) },
+    ...(path !== '/' && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
+    ...(mainEntity && { mainEntity: { '@id': `${SITE_URL}${mainEntity}` } }),
   };
 }
 
@@ -153,36 +184,37 @@ export function faqNode(path: string, faq?: FaqItemType | null): Node | null {
   };
 }
 
-/** A room and the offer to book it. */
-export function stayNodes(stay: Stay): Node[] {
-  const url = `${SITE_URL}${stay.path}`;
-  const roomId = stay.path.includes('#') ? url : `${url}#room`;
-
-  return [
-    {
-      '@type': ['HotelRoom', 'Product'],
-      '@id': roomId,
-      name: stay.name,
-      url,
-      image: absolute(stay.image),
-      containedInPlace: { '@id': RESORT_ID },
-      occupancy: { '@type': 'QuantitativeValue', maxValue: stay.maxGuests },
-      amenityFeature: ROOM_AMENITIES.map(amenity),
-    },
-    {
+/**
+ * A room with its price. The offer has to sit inside the room, because Google
+ * ignores a product that has no price of its own. The price is the total a
+ * guest pays, with GST, as shown on the page.
+ */
+export function stayNode(stay: Stay): Node {
+  return {
+    '@type': ['HotelRoom', 'Product'],
+    '@id': roomIdFor(stay),
+    name: stay.name,
+    description: stay.summary,
+    url: `${SITE_URL}${stay.path}`,
+    image: absolute(stay.image),
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    containedInPlace: { '@id': RESORT_ID },
+    occupancy: { '@type': 'QuantitativeValue', maxValue: stay.maxGuests },
+    amenityFeature: [...stay.features, ...ROOM_AMENITIES].map(amenity),
+    offers: {
       '@type': 'Offer',
-      '@id': `${roomId}-offer`,
       url: BOOKING_ENGINE_URL,
-      itemOffered: { '@id': roomId },
-      offeredBy: { '@id': RESORT_ID },
+      price: withGst(stay.rate),
+      priceCurrency: 'INR',
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
-        price: stay.rate,
+        price: withGst(stay.rate),
         priceCurrency: 'INR',
         unitCode: 'DAY',
         unitText: 'night',
-        valueAddedTaxIncluded: false,
+        valueAddedTaxIncluded: true,
       },
+      seller: { '@id': RESORT_ID },
     },
-  ];
+  };
 }

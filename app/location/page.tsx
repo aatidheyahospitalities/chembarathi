@@ -13,17 +13,24 @@ import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
 import { RESORT } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
+import {
+  breadcrumbNode,
+  faqNode,
+  pageNode,
+  resortNode,
+} from '@/app/lib/schema';
 
 const PATH = '/location';
-const TITLE = 'How to Reach Chembarathi Wayanad: Routes and Drive Times';
+const TITLE = 'How to Reach Chembarathi Wayanad from Bangalore and Calicut';
 const DESCRIPTION =
-  'Directions to Chembarathi in Vaduvanchal, Wayanad, from Calicut airport, Kozhikode, Bangalore, Mysore, Kochi and Coimbatore, with road notes.';
+  'Directions to Chembarathi resort in Vaduvanchal, Wayanad, from Bangalore, Mysore, Calicut airport, Kozhikode, Kochi and Coimbatore, with drive times.';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
+  image: '/og/location.jpg',
+  imageAlt: 'Chembarathi sign and stone path at dusk',
 });
 
 /** Road distance to Vaduvanchal town, and the time to allow with stops. */
@@ -49,8 +56,8 @@ const faq = toFaq([
     'Calicut International Airport, about 104 km from Vaduvanchal. Allow 3 to 3.5 hours by road. Kannur airport is a little further at about 113 km.',
   ],
   [
-    'How far is Chembarathi from Bangalore?',
-    'About 274 km to Vaduvanchal. Allow 6 to 7 hours with stops. The usual road runs through Mysore and Bandipur.',
+    'How far is the resort from Bangalore?',
+    'Chembarathi is about 274 km from Bangalore, measured to Vaduvanchal. Allow 6 to 7 hours with stops. The usual road runs through Mysore and Bandipur.',
   ],
   [
     'Can we cross Bandipur at night?',
@@ -68,8 +75,14 @@ export default function LocationPage() {
       <JsonLd
         graph={[
           resortNode,
-          pageNode({ path: PATH, name: TITLE, description: DESCRIPTION }),
+          pageNode({
+            path: PATH,
+            name: TITLE,
+            description: DESCRIPTION,
+            image: '/og/location.jpg',
+          }),
           breadcrumbNode(PATH, 'How to reach us'),
+          faqNode(PATH, faq),
         ]}
       />
 

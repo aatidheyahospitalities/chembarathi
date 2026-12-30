@@ -22,12 +22,21 @@ export const OG_IMAGE = {
   alt: 'The infinity pool at Chembarathi Wayanad, looking out over the forested hills at dusk',
 };
 
+/** Lets search engines show large pictures and full-length text previews. */
+export const ROBOTS: Metadata['robots'] = {
+  index: true,
+  follow: true,
+  'max-image-preview': 'large',
+  'max-snippet': -1,
+  'max-video-preview': -1,
+};
+
 type BuildMetadataInput = {
   title: string;
   description: string;
   /** Path with a leading slash, e.g. `/gallery`. Omit for the homepage. */
   path?: string;
-  /** Absolute URL of a page-specific image, e.g. a blog post's cover. */
+  /** A 1200x630 picture for this page, from `public/og`. */
   image?: string | null;
   imageAlt?: string;
 };
@@ -49,7 +58,14 @@ export function buildMetadata({
   const url = `${SITE_URL}${path}`;
 
   const images = image
-    ? [{ url: image, alt: imageAlt || title }]
+    ? [
+        {
+          url: image,
+          width: OG_IMAGE.width,
+          height: OG_IMAGE.height,
+          alt: imageAlt || title,
+        },
+      ]
     : [{ ...OG_IMAGE, alt: imageAlt || OG_IMAGE.alt }];
 
   return {
@@ -61,9 +77,10 @@ export function buildMetadata({
     description,
     metadataBase: new URL(SITE_URL),
     alternates: { canonical: url },
+    robots: ROBOTS,
     openGraph: {
       type: 'website',
-      locale: 'en_US',
+      locale: 'en_IN',
       siteName: SITE_NAME,
       url,
       title,

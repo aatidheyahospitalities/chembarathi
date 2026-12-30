@@ -279,6 +279,19 @@ h6,
   margin-top: var(--spacing-padding-16x);
 }
 
+/* A "Heading 1" written in the CMS. It is an `h2` in the page, because the
+   masthead already has the `h1`, but keeps the plain look it has always had. */
+.article-body h2.article-heading-1 {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: inherit;
+  margin-top: var(--spacing-padding-6x);
+}
+.article-body h2.article-heading-1:first-child {
+  margin-top: 0;
+}
+
 .article-body h3 {
   font-family: var(--typography-font-family-primary);
   font-size: var(--typography-font-size-heading-h5);

@@ -31,13 +31,14 @@ export default async function AboutPage() {
             path: PAGE_SEO.about.path,
             name: PAGE_SEO.about.title,
             description: PAGE_SEO.about.description,
+            image: PAGE_SEO.about.image,
             type: 'AboutPage',
           }),
           breadcrumbNode(PAGE_SEO.about.path, 'About'),
           faqNode(PAGE_SEO.about.path, faqData),
         ]}
       />
-      <ValueSection commonSectionData={ecosystem} />
+      <ValueSection commonSectionData={ecosystem} headingLevel="h1" />
       <FeatureSection sectionData={connection} />
       <ValueSection commonSectionData={awwwards} />
       <FaqSection {...faqData} />

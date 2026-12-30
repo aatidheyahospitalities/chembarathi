@@ -3,6 +3,8 @@ import { ValueSection } from '../type';
 import CommonLinkButton from '../../CommonLinkButton';
 
 export function VariantTypeTwo({ field }: { field: ValueSection }) {
+  const Heading = field.headingLevel;
+
   return (
     <div className="section-wrapper flex flex-row gap-(--spacing-padding-16x) xs:!flex-col xs:!gap-(--spacing-padding-8x)">
       {/* Content — centred against the 3:4 image, which is taller than this
@@ -12,9 +14,9 @@ export function VariantTypeTwo({ field }: { field: ValueSection }) {
           <span className="text-md-regular text-(--typography-color-secondary-500)">
             {field.eyebrow}
           </span>
-          <h2 className="text-heading-2 text-(--typography-color-secondary-100) xs:!text-heading-4">
+          <Heading className="text-heading-2 text-(--typography-color-secondary-100) xs:!text-heading-4">
             {field.title}
-          </h2>
+          </Heading>
         </div>
 
         <div className="flex flex-col gap-(--spacing-padding-10x) text-start xs:!gap-(--spacing-padding-6x)">
@@ -31,7 +33,7 @@ export function VariantTypeTwo({ field }: { field: ValueSection }) {
       <div className="flex relative rounded-4xl overflow-hidden w-[50%] aspect-[3/4] xs:!w-full xs:!rounded-[16px]">
         <Image
           src={field.image}
-          alt="Common Section Image"
+          alt={field.imageAlt}
           className="object-cover"
           fill
           loading="eager"

@@ -9,7 +9,7 @@ import ArticleMasthead from '../components/ArticleMasthead';
 import RelatedPosts from '../components/RelatedPosts';
 import StickyRail from '../components/StickyRail';
 import JsonLd from '../../components/JsonLd';
-import { OG_IMAGE } from '../../lib/metadata';
+import { OG_IMAGE, ROBOTS } from '../../lib/metadata';
 import { breadcrumbNode, RESORT_ID, resortNode } from '../../lib/schema';
 import {
   assetAlt,
@@ -58,9 +58,10 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
+    robots: ROBOTS,
     openGraph: {
       type: 'article',
-      locale: 'en_US',
+      locale: 'en_IN',
       url,
       siteName: 'Chembarathi Wayanad',
       title,

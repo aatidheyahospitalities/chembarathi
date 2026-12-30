@@ -7,7 +7,7 @@ import { BLOG_BASE_URL } from './utils';
 import { buildMetadata } from '../lib/metadata';
 import JsonLd from '../components/JsonLd';
 import { PAGE_SEO } from '../lib/pageSeo';
-import { breadcrumbNode, RESORT_ID, resortNode } from '../lib/schema';
+import { breadcrumbNode, pageNode, RESORT_ID, resortNode } from '../lib/schema';
 
 export const revalidate = 600;
 
@@ -44,6 +44,12 @@ export default async function BlogPage() {
       <JsonLd
         graph={[
           resortNode,
+          pageNode({
+            path: PAGE_SEO.blog.path,
+            name: PAGE_SEO.blog.title,
+            description: PAGE_SEO.blog.description,
+            type: 'CollectionPage',
+          }),
           blog,
           breadcrumbNode(PAGE_SEO.blog.path, 'Journal'),
         ]}

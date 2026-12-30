@@ -13,19 +13,24 @@ import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
 import { HIGHEST_RATE, LOWEST_RATE, rupees } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
+import {
+  breadcrumbNode,
+  faqNode,
+  pageNode,
+  resortNode,
+} from '@/app/lib/schema';
 
 const PATH = '/near/edakkal-ambalavayal-vaduvanchal';
-const TITLE = 'Resort near Edakkal Caves and Ambalavayal | Chembarathi';
+const TITLE = 'Resort near Edakkal Caves, Ambalavayal and Vaduvanchal';
 const DESCRIPTION =
-  'Stay near Edakkal Caves, Ambalavayal and Vaduvanchal in Wayanad. Distances from the resort, opening days, ticket limits and an easy one-day plan.';
+  'Stay at a resort in Vaduvanchal, near Edakkal Caves and Ambalavayal in Wayanad. Distances from the resort, opening days, ticket limits and a one-day plan.';
 const IMAGE = '/pages/valley-view.jpg';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
-  image: IMAGE,
+  image: '/og/nearby.jpg',
   imageAlt: 'Forested valley and mountain seen from Chembarathi',
 });
 
@@ -86,6 +91,7 @@ export default function NearbyPage() {
             image: IMAGE,
           }),
           breadcrumbNode(PATH, 'What is nearby'),
+          faqNode(PATH, faq),
           {
             '@type': 'ItemList',
             name: 'Places to visit near Chembarathi Wayanad',
@@ -103,6 +109,7 @@ export default function NearbyPage() {
         title="A Resort near Edakkal Caves and Ambalavayal"
         description="A boutique resort in Vaduvanchal, 18 km from the caves."
         image="/gallery/masonry/9.jpg"
+        imageAlt="Chembarathi sign and stone path at dusk"
         topic="staying near Edakkal and Ambalavayal"
       />
 

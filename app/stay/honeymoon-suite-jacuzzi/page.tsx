@@ -21,15 +21,16 @@ import {
 } from '@/app/lib/resort';
 import {
   breadcrumbNode,
+  faqNode,
   pageNode,
   resortNode,
-  stayNodes,
+  stayNode,
 } from '@/app/lib/schema';
 
 const PATH = '/stay/honeymoon-suite-jacuzzi';
-const TITLE = 'Honeymoon Suite with Jacuzzi in Wayanad | Chembarathi';
+const TITLE = 'Honeymoon Suite with Jacuzzi in Wayanad | Chembarathi Resort';
 const DESCRIPTION =
-  'A honeymoon suite in Wayanad with its own jacuzzi, a four-poster bed and forest outside the glass. See photos, inclusions and the price with GST.';
+  'A resort in Wayanad with a private jacuzzi room for couples. The Honeymoon Suite has a four-poster bed and forest outside. See photos and price with GST.';
 
 const suite = STAYS.suite;
 const total = rupees(withGst(suite.rate));
@@ -38,8 +39,9 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
-  image: suite.image,
-  imageAlt: suite.imageAlt,
+  image: '/og/honeymoon-suite-jacuzzi.jpg',
+  imageAlt:
+    'Four-poster bed in the Honeymoon Suite, beside glass doors to the deck',
 });
 
 const faq = toFaq([
@@ -72,9 +74,11 @@ export default function HoneymoonSuitePage() {
             name: TITLE,
             description: DESCRIPTION,
             image: suite.image,
+            mainEntity: PATH + '#room',
           }),
           breadcrumbNode(PATH, suite.name),
-          ...stayNodes(suite),
+          faqNode(PATH, faq),
+          stayNode(suite),
         ]}
       />
 
@@ -83,13 +87,14 @@ export default function HoneymoonSuitePage() {
         title="Honeymoon Suite with Jacuzzi in Wayanad"
         description="A room for two with a four-poster bed, a jacuzzi and trees outside the glass doors."
         image={suite.image}
+        imageAlt={suite.imageAlt}
         topic="the Honeymoon Suite with Jacuzzi"
       />
 
       <Section
         eyebrow="Facts"
         title="About the suite"
-        description={`The Honeymoon Suite at Chembarathi is a room for two in Vaduvanchal, Wayanad, with its own jacuzzi. It costs ${rupees(suite.rate)} a night plus GST (${total} in total), with breakfast.`}
+        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad. Its Honeymoon Suite is a room for two with its own jacuzzi. It costs ${rupees(suite.rate)} a night plus GST (${total} in total), with breakfast.`}
       >
         <FactsTable
           caption="Honeymoon Suite facts"

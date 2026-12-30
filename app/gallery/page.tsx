@@ -53,6 +53,7 @@ export default async function GalleryPage() {
             path: PAGE_SEO.gallery.path,
             name: PAGE_SEO.gallery.title,
             description: PAGE_SEO.gallery.description,
+            image: PAGE_SEO.gallery.image,
             type: 'ImageGallery',
           }),
           breadcrumbNode(PAGE_SEO.gallery.path, 'Gallery'),

@@ -93,6 +93,9 @@ export const discoverGalleryImages = cache(async (): Promise<GalleryImage[]> => 
  * empty attribute. Swap this out if the images ever move into the CMS.
  */
 function buildAltText(filename: string, index: number): string {
+  const written = galleryConfig.altText[filename];
+  if (written) return written;
+
   const stem = path.basename(filename, path.extname(filename));
 
   const words = stem

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_IN',
     siteName: SITE_NAME,
     url: SITE_URL,
     images: [OG_IMAGE],
@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en-IN" className={figtree.variable}>
       <head>
         <script
           async

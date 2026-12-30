@@ -13,20 +13,26 @@ import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
 import { RATES_CHECKED, STAYS, rupees, withGst } from '@/app/lib/resort';
-import { breadcrumbNode, pageNode, resortNode } from '@/app/lib/schema';
+import {
+  breadcrumbNode,
+  faqNode,
+  pageNode,
+  resortNode,
+} from '@/app/lib/schema';
 
 const PATH = '/honeymoon';
-const TITLE = 'Wayanad Honeymoon Package: Two-Night Price | Chembarathi';
+const TITLE = 'Wayanad Honeymoon Package with Price | Chembarathi Resort';
 const DESCRIPTION =
-  'Plan a two-night honeymoon in Wayanad. See the total price with GST and breakfast for each room, what costs extra, and a simple plan for both days.';
+  'Plan a honeymoon or anniversary stay at a romantic resort in Wayanad. Two-night prices with GST and breakfast, and how to ask for a candlelight dinner.';
 const IMAGE = '/pages/infinity-pool-valley.jpg';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
-  image: IMAGE,
-  imageAlt: 'Infinity pool at Chembarathi with the forested valley behind it',
+  image: '/og/honeymoon.jpg',
+  imageAlt:
+    'Bed with towel swans, facing a balcony and the mountain at Chembarathi',
 });
 
 const NIGHTS = 2;
@@ -59,6 +65,14 @@ const faq = toFaq([
     'Guests have had candlelight dinners here. Message us on WhatsApp with your date and we will confirm it and tell you the cost. The same goes for decoration.',
   ],
   [
+    'Can we get a floating breakfast?',
+    'Breakfast is served at the restaurant. If you would like a floating breakfast in the villa pool, ask us on WhatsApp before you book and we will tell you if we can arrange it for your dates.',
+  ],
+  [
+    'Can we book an anniversary stay?',
+    'Yes. The rooms and rates on this page are the same for an anniversary. Tell us the date when you book, so we can tell you what we can arrange for the evening.',
+  ],
+  [
     'How many days do we need?',
     'Two nights gives you one full day out and one slow day at the resort. Add a third night if you are coming from Bangalore, Kochi or Chennai, as the drive takes most of a day.',
   ],
@@ -83,14 +97,16 @@ export default function HoneymoonPage() {
             image: IMAGE,
           }),
           breadcrumbNode(PATH, 'Honeymoon'),
+          faqNode(PATH, faq),
         ]}
       />
 
       <PageHero
         eyebrow="For the two of you"
         title="Honeymoon Package in Wayanad"
-        description="Choose your room and your nights. We will help with the rest."
+        description="A romantic stay for a honeymoon or anniversary. Choose your room and your nights, and we will help with the rest."
         image="/cottages/deluxe-cottage-lawn-view.jpg"
+        imageAlt="Cottage bedroom with towel swans on the bed and a balcony facing the mountain"
         topic="a honeymoon stay"
       />
 
