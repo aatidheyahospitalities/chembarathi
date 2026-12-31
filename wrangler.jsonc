@@ -4,7 +4,6 @@
   "main": "worker-entry.mjs",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["global_fetch_strictly_public"],
-  "build": { "command": "npx opennextjs-cloudflare build" },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "chembarathi" }
