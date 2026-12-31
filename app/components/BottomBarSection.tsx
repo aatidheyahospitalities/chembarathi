@@ -125,6 +125,7 @@ export default function BottomBarSection() {
 
               return (
                 <Link
+                  prefetch={false}
                   key={label}
                   href={href}
                   onClick={event => {
@@ -191,6 +192,7 @@ function FooterItem({ label, href }: Readonly<FooterLink>) {
   return (
     <li>
       <Link
+        prefetch={false}
         href={href}
         onClick={event => {
           if (!isPlainClick(event)) return;

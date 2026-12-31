@@ -28,7 +28,11 @@ export async function contentfulFetch<T>(params: ContentFulParams): Promise<T> {
 
   if (!res.ok) {
     console.error('Contentful GraphQL Error:', await res.text());
-    notFound();
+    // No valid key, as on branch previews: there is no content to show.
+    if (res.status === 401 || res.status === 403) notFound();
+    // Anything else is a passing fault. Throwing keeps the saved copy of the
+    // page on the live site, and stops a deploy instead of publishing a 404.
+    throw new Error(`Contentful answered ${res.status}`);
   }
 
   const json = await res.json();
