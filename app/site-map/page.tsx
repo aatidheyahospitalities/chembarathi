@@ -86,6 +86,7 @@ export default async function SiteMapPage() {
                   className="border-t! border-(--border-color-muted)!"
                 >
                   <Link
+                    prefetch={false}
                     href={page.href}
                     className="flex flex-col gap-(--spacing-padding-1x) py-(--spacing-padding-5x)! transition-opacity hover:opacity-70"
                   >
