@@ -19,7 +19,7 @@ export function VariantTypeThree({ field }: { field: ValueSection }) {
           <Heading className="text-heading-4 xs:!text-heading-6 text-(--typography-color-secondary-100) font-secondary! ">
             {field.title}
           </Heading>
-          <span className="text-xl-regular xs:!text-lg-regular text-(--typography-color-secondary-800) w-[40%] xs:!w-full">
+          <span className="text-xl-regular xs:!text-lg-regular text-(--typography-color-secondary-800) w-[40%] lg:!w-full">
             {field.description}
           </span>
           {field.showCtaLabel && (
@@ -29,7 +29,7 @@ export function VariantTypeThree({ field }: { field: ValueSection }) {
       </div>
 
       {/* Image */}
-      <div className="flex relative overflow-hidden w-full aspect-video xs:!aspect-[1/1] xs:!rounded-[16px] xs:!px-(--spacing-padding-4x) xs:!pb-(--spacing-padding-4x) xs:!overflow-hidden">
+      <div className="flex relative overflow-hidden w-full aspect-video sm:!aspect-[1/1] xs:!rounded-[16px] xs:!px-(--spacing-padding-4x) xs:!pb-(--spacing-padding-4x) xs:!overflow-hidden">
         <ParallaxImage src={field.image} alt={field.imageAlt} shift={20} />
       </div>
     </div>

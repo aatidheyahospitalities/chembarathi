@@ -353,7 +353,7 @@ export default function FeatureSection({ sectionData }: FeatureSectionProps) {
           />
         </div>
 
-        <div className="flex gap-(--spacing-padding-16x) xs:!flex-col xs:!gap-(--spacing-padding-8x) xs:!gap-[20px]">
+        <div className="flex gap-(--spacing-padding-16x) lg:!flex-col lg:!gap-(--spacing-padding-6x) xs:!gap-[20px]">
           <div
             className="text-xl-regular text-(--typography-color-secondary-100) whitespace-nowrap inline-flex items-center gap-(--spacing-padding-2x)"
             style={{ minWidth: '7ch', fontVariantNumeric: 'tabular-nums' }}
@@ -405,7 +405,7 @@ export default function FeatureSection({ sectionData }: FeatureSectionProps) {
         </div>
       </div>
 
-      <div className="relative rounded-[16px] overflow-hidden w-full max-w-[420px] min-h-[300px] xs:!max-w-full aspect-[4/5]">
+      <div className="relative rounded-[16px] overflow-hidden w-full max-w-[420px] min-h-[300px] xs:!max-w-full aspect-[4/5] xs:!aspect-[4/3] sm:!aspect-[4/5]">
         <div
           ref={imageARef}
           className="absolute inset-0 bg-cover bg-center"

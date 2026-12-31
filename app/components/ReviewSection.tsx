@@ -63,7 +63,7 @@ export default function ReviewSection() {
         </div>
 
         {/* Ratings */}
-        <div className="flex flex-row gap-[24px] justify-center mx-auto self-center">
+        <div className="flex flex-row gap-[24px] sm:!gap-[10px] justify-center mx-auto self-center">
           <RatingItem rating={CleanlinessRating} label="Cleanliness" />
           <RatingItem rating={CheckInRating} label="Check-in" />
           <RatingItem rating={CommunicationRating} label="Communication" />
@@ -96,7 +96,7 @@ function RatingItem({
         {rating.toFixed(1)}
       </span>
 
-      <span className="text-body-lg xs:!text-body-md text-(--typography-color-secondary-500) leading-6 text-center whitespace-nowrap font-secondary">
+      <span className="text-body-lg xs:!text-body-md sm:!text-[13px] text-(--typography-color-secondary-500) leading-6 text-center whitespace-nowrap font-secondary">
         {label}
       </span>
     </div>

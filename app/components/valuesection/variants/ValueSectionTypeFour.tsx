@@ -23,7 +23,7 @@ export function VariantTypeFour({ field }: { field: ValueSection }) {
         </div>
 
         <div className="flex flex-col gap-(--spacing-padding-10x) text-start xs:!gap-(--spacing-padding-8x)">
-          <div className="flex gap-[32px] xs:!gap-(--spacing-padding-6x) xs:!flex-col">
+          <div className="flex gap-[32px] lg:!flex-col xs:!gap-(--spacing-padding-6x)">
             {descriptionCards.map((text, index) => (
               <span
                 className="text-lg-regular text-(--typography-color-secondary-800) xs:!text-body-lg"
@@ -40,7 +40,7 @@ export function VariantTypeFour({ field }: { field: ValueSection }) {
       </div>
 
       {/* Image */}
-      <div className="flex relative rounded-4xl overflow-hidden w-[50%] aspect-[3/4] xs:!w-full xs:!rounded-[16px]">
+      <div className="flex relative rounded-4xl overflow-hidden w-[50%] aspect-[3/4] xs:!w-full xs:!aspect-[4/3] xs:!rounded-[16px] sm:!aspect-[3/4]">
         <Image
           src={field.image}
           alt={field.imageAlt}

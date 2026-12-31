@@ -191,17 +191,17 @@ export default function ProductCarousel({ slides = DEFAULT_SLIDES }) {
       aria-roledescription="carousel"
       aria-label="Product photo gallery"
     >
-      <div className="section-wrapper flex gap-16x w-full xs:!flex-col xs:!gap-6x">
-        <div className="flex flex-col gap-3x w-[50%] xs:!w-full">
-          <span className="text-md-regular text-secondary-500">
+      <div className="section-wrapper flex gap-(--spacing-padding-16x) w-full xs:!flex-col xs:!gap-(--spacing-padding-6x)">
+        <div className="flex flex-col gap-(--spacing-padding-3x) w-[50%] xs:!w-full">
+          <span className="text-md-regular text-(--typography-color-secondary-500)">
             ACCOMMODATION
           </span>
-          <h2 className="text-heading-2 text-secondary-100 xs:!text-heading-4">
+          <h2 className="text-heading-2 text-(--typography-color-secondary-100) xs:!text-heading-4">
             Suites & Cottages.
           </h2>
         </div>
-        <div className="flex flex-col gap-10x w-[50%] text-start xs:!w-full xs:!gap-6x">
-          <span className="text-xl-regular text-secondary-800 xs:!text-lg-regular">
+        <div className="flex flex-col gap-(--spacing-padding-10x) w-[50%] text-start xs:!w-full xs:!gap-(--spacing-padding-6x)">
+          <span className="text-xl-regular text-(--typography-color-secondary-800) xs:!text-body-lg">
             Enjoy the light-filled interiors with soaring ceilings and private
             terraces or courtyards that offer stunning views of the lush
             greenery. Experience the ultimate in comfort and privacy during your
@@ -211,7 +211,7 @@ export default function ProductCarousel({ slides = DEFAULT_SLIDES }) {
       </div>
 
       <div
-        className="relative w-full h-screen overflow-hidden bg-[#f2f1ee] cursor-default touch-pan-y md:h-auto md:aspect-[3/4]"
+        className="relative w-full h-screen overflow-hidden bg-[#f2f1ee] cursor-default touch-pan-y md:h-auto md:aspect-[4/3] sm:aspect-[3/4]"
         ref={stageRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}

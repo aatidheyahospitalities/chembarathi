@@ -13,7 +13,7 @@ export default function ArticleAside({
 }: Readonly<{ title: string; date: string }>) {
   return (
     <aside className="flex flex-col gap-(--spacing-padding-5x) md:!gap-(--spacing-padding-4x)">
-      <p className="text-md-regular uppercase text-(--typography-color-secondary-500)">
+      <p className="text-md-regular leading-normal! uppercase text-(--typography-color-secondary-500)">
         {`Journal, ${formatPostDate(date)}`}
       </p>
 

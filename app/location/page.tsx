@@ -96,7 +96,7 @@ export default function LocationPage() {
           <ActionLinks topic="getting to the resort" />
         </SectionHeading>
 
-        <div className="relative w-full aspect-video overflow-hidden rounded-4xl xs:!aspect-[4/5] xs:!rounded-[16px]">
+        <div className="relative w-full aspect-video overflow-hidden rounded-4xl sm:!aspect-[4/5] xs:!rounded-[16px]">
           <iframe
             src={`https://www.google.com/maps?q=${encodeURIComponent(RESORT.name)}&output=embed`}
             title={`Map showing ${RESORT.name}`}

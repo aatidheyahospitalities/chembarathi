@@ -14,7 +14,7 @@ export default function StayCards({
       <SectionHeading eyebrow="Suites & Cottages" title={title} />
 
       <ul
-        className={`grid gap-(--spacing-padding-6x) md:!grid-cols-2 xs:!grid-cols-1 ${
+        className={`grid gap-(--spacing-padding-6x) md:!grid-cols-2 sm:!grid-cols-1 ${
           stays.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
         }`}
       >
@@ -32,7 +32,7 @@ export default function StayCards({
                     src={stay.image}
                     alt={stay.imageAlt}
                     fill
-                    sizes={`(max-width: 540px) 100vw, (max-width: 768px) 50vw, ${stays.length === 2 ? '50vw' : '33vw'}`}
+                    sizes={`(max-width: 640px) 100vw, (max-width: 768px) 50vw, ${stays.length === 2 ? '50vw' : '33vw'}`}
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
                   />
                 </div>

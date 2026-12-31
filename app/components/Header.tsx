@@ -222,7 +222,7 @@ export default function Header() {
       className={`site-header fixed top-0 left-0 z-[9999] w-full
         border-b!
         py-[8px]! px-huge-x!
-        nav:!px-[32px] xs:!px-[16px] xs:!py-[6px]
+        nav:!px-[32px] sm:!px-[16px] sm:!py-[6px]
 
         ${
           scrolled
@@ -252,7 +252,7 @@ export default function Header() {
             width={140}
             height={72}
             priority
-            className="block h-[72px]! w-[140px]! xs:!h-[60px] xs:!w-[117px]"
+            className="block h-[72px]! w-[140px]! sm:!h-[60px] sm:!w-[117px]"
           />
         </Link>
 

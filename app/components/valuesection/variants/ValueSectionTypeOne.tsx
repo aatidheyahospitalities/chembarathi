@@ -30,7 +30,7 @@ export function VariantTypeOne({ field }: { field: ValueSection }) {
       </div>
 
       {/* Image */}
-      <div className="flex relative rounded-4xl overflow-hidden w-full aspect-video xs:!aspect-[1/1] xs:!rounded-[16px]">
+      <div className="flex relative rounded-4xl overflow-hidden w-full aspect-video sm:!aspect-[1/1] xs:!rounded-[16px]">
         <Image
           src={field.image}
           alt={field.imageAlt}

@@ -42,7 +42,7 @@ export default function LocationSection() {
 
       {/* 16:9 on desktop, squarer on phones so the map keeps a usable area
           rather than collapsing to a letterbox strip. */}
-      <div className="relative w-full aspect-video overflow-hidden rounded-4xl xs:!aspect-[4/5] xs:!rounded-[16px]">
+      <div className="relative w-full aspect-video overflow-hidden rounded-4xl sm:!aspect-[4/5] xs:!rounded-[16px]">
         <iframe
           src={EMBED_SRC}
           title={`Map showing ${MAPS_QUERY}`}
