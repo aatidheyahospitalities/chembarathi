@@ -16,10 +16,12 @@ import worker from './.open-next/worker.js';
 export * from './.open-next/worker.js';
 
 const MONTH = 60 * 60 * 24 * 30;
+const DAY = 60 * 60 * 24;
 const EDGE = 'Cloudflare-CDN-Cache-Control';
 
 function edgePolicy(request, response) {
-  if (request.method !== 'GET' && request.method !== 'HEAD') return 'no-store';
+  // GET only: Cloudflare files HEAD and GET under one key.
+  if (request.method !== 'GET') return 'no-store';
   if (response.status !== 200 || response.headers.has('Set-Cookie')) {
     return 'no-store';
   }
@@ -49,10 +51,29 @@ function edgePolicy(request, response) {
   return `public, max-age=${fresh}, stale-while-revalidate=${MONTH}, stale-if-error=${MONTH}`;
 }
 
+/** Resized photos leave Next.js with no caching header at all. */
+function isPhoto(request, response) {
+  return (
+    request.method === 'GET' &&
+    response.status === 200 &&
+    new URL(request.url).pathname === '/_next/image' &&
+    (response.headers.get('Content-Type') ?? '').startsWith('image/')
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
     const response = await worker.fetch(request, env, ctx);
     if (response.status === 101) return response;
+
+    if (isPhoto(request, response)) {
+      const photo = new Response(response.body, response);
+      photo.headers.set('Cache-Control', `public, max-age=${DAY}`);
+      photo.headers.set(EDGE, `public, max-age=${MONTH}`);
+      // The format (WebP or JPEG) follows what the browser says it can read.
+      photo.headers.set('Vary', 'Accept');
+      return photo;
+    }
 
     const policy = edgePolicy(request, response);
     if (!policy) return response;

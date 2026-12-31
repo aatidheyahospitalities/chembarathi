@@ -12,5 +12,8 @@
   "images": { "binding": "IMAGES" },
   "observability": { "enabled": true },
   "cache": { "enabled": true },
-  "previews": { "images": { "binding": "IMAGES" } }
+  "previews": {
+    "images": { "binding": "IMAGES" },
+    "cache": { "enabled": true }
+  }
 }

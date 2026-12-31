@@ -8,3 +8,5 @@ coverage
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+# The preview command reads this with JSON.parse, so no trailing commas.
+wrangler.jsonc

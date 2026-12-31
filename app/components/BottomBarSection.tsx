@@ -1,6 +1,6 @@
 'use client';
 
-import type { MouseEvent, ReactNode } from 'react';
+import { useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTransitionRouter } from './PageTransition';
@@ -32,6 +32,20 @@ const POLICY_LABELS = [
   'Cancellation Policy',
 ];
 
+/**
+ * The year for the copyright line. Pages are saved for weeks, so the saved page
+ * and the visitor's clock can disagree. Both start from the same number, and
+ * the browser corrects it after the page has loaded.
+ */
+const noUpdates = () => () => {};
+function useCopyrightYear() {
+  return useSyncExternalStore(
+    noUpdates,
+    () => Math.max(2027, new Date().getFullYear()),
+    () => 2027
+  );
+}
+
 /** A click that should open a new tab is left to the browser. */
 const isPlainClick = (event: MouseEvent) =>
   event.button === 0 &&
@@ -42,6 +56,7 @@ const isPlainClick = (event: MouseEvent) =>
 
 export default function BottomBarSection() {
   const router = useTransitionRouter();
+  const year = useCopyrightYear();
   const pathname = usePathname();
 
   return (
@@ -115,8 +130,7 @@ export default function BottomBarSection() {
             className="text-xl-regular lg:!text-md-regular leading-normal!"
             style={{ color: 'var(--typography-color-primary-400)' }}
           >
-            © {new Date().getFullYear()} Chembarathi Wayanad. All Rights
-            Reserved.
+            © {year} Chembarathi Wayanad. All Rights Reserved.
           </span>
 
           <div className="flex shrink-0 gap-12 lg:!gap-6 sm:!gap-[12px] sm:!flex-col">
