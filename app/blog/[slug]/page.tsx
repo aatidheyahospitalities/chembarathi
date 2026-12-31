@@ -133,7 +133,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         )}
 
         {/* Rail and body share the masthead's 12-column grid, so the body
-            starts on the same line the title does. Stacks at ≤768px.
+            starts on the same line the title does. At ≤768px
+            the rail goes, because the date and title are already just above.
             `data-article-row` is what `StickyRail` measures to know when to
             let the rail go. */}
         <div
@@ -142,7 +143,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         >
           {/* `self-start` so the cell wraps the rail's own height instead of
               stretching to the body's — a full-height cell cannot be pinned. */}
-          <StickyRail className="col-span-3 self-start md:!col-span-1">
+          <StickyRail className="col-span-3 self-start md:!hidden">
             <ArticleAside title={post.title} date={post.date} />
           </StickyRail>
 

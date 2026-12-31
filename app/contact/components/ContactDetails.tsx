@@ -15,7 +15,7 @@ import { contactDetails } from '../content';
  */
 export default function ContactDetails() {
   return (
-    <ul className="grid grid-cols-3 gap-(--spacing-padding-8x) border-t! border-(--border-color-muted)! pt-(--spacing-padding-6x)! md:!grid-cols-2 xs:!grid-cols-1 xs:!gap-(--spacing-padding-6x)">
+    <ul className="grid grid-cols-3 gap-(--spacing-padding-8x) border-t! border-(--border-color-muted)! pt-(--spacing-padding-6x)! md:!grid-cols-2 sm:!grid-cols-1 sm:!gap-(--spacing-padding-6x)">
       {contactDetails.map(detail => {
         const value = (
           <>

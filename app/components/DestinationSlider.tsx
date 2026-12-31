@@ -42,7 +42,7 @@ const CARD_GAP = 16;
  * could never be centred.
  */
 function measureCardWidth(width: number, height: number) {
-  if (width <= 540) return width * 0.85;
+  if (width <= 768) return width * 0.85;
   return Math.min((height * 0.8 * 16) / 9, width * 0.9);
 }
 
@@ -90,7 +90,7 @@ export default function DestinationSlider() {
 
   useEffect(() => {
     const measure = () => {
-      setIsMobile(window.matchMedia('(max-width: 540px)').matches);
+      setIsMobile(window.matchMedia('(max-width: 768px)').matches);
       setViewport({ width: window.innerWidth, height: window.innerHeight });
     };
 
@@ -228,7 +228,7 @@ export default function DestinationSlider() {
                 cardsRef.current[index] = el;
               }}
               style={{ width: cardWidth || undefined }}
-              className={`flex-shrink-0 h-[80vh] xs:!h-auto xs:!aspect-[3/4] rounded-xl overflow-hidden relative`}
+              className={`flex-shrink-0 h-[80vh] xs:!h-auto xs:!aspect-[4/3] sm:!aspect-[3/4] rounded-xl overflow-hidden relative`}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.1}
@@ -250,7 +250,7 @@ export default function DestinationSlider() {
                 /* Without `sizes`, `fill` assumes 100vw and every card pulled
                    the 3840px source -- eight of them, on a section that shows
                    one at a time. A card is never wider than ~90vw. */
-                sizes="(max-width: 540px) 85vw, 90vw"
+                sizes="(max-width: 768px) 85vw, 90vw"
                 /* Only the card in view at load matters for LCP; the rest wait
                    until the visitor actually pages to them. */
                 priority={index === 1}

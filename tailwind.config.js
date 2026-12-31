@@ -137,15 +137,19 @@ module.exports = {
         'accordion-down': 'accordion-down 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
         'accordion-up': 'accordion-up 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
       },
+      /* Every size here means "this wide or narrower". Keep them from widest to
+         narrowest: the last match wins, so a phone rule has to come after the
+         tablet and laptop rules. styles/globals.css clears Tailwind's own
+         sizes, because those would load in the opposite order. */
       screens: {
-        xs: { max: '540px' }, // ≤ 540px (small phones)
-        sm: { max: '640px' }, // ≤ 640px (large phones)
-        md: { max: '768px' }, // ≤ 768px (tablets)
-        lg: { max: '1024px' }, // ≤ 1024px (small laptops)
-        nav: { max: '1240px' }, // ≤ 1240px (header shows the menu button)
-        xl: { max: '1280px' }, // ≤ 1280px (desktops)
+        '3xl': { max: '5920px' }, // ≤ 5920px (all screens)
         '2xl': { max: '1536px' }, // ≤ 1536px (large screens)
-        '3xl': { max: '5920px' }, // ≤ 1920px (extra large screens)
+        xl: { max: '1280px' }, // ≤ 1280px (desktops)
+        nav: { max: '1240px' }, // ≤ 1240px (header shows the menu button)
+        lg: { max: '1024px' }, // ≤ 1024px (small laptops, tablets on their side)
+        md: { max: '768px' }, // ≤ 768px (tablets held upright)
+        xs: { max: '768px' }, // ≤ 768px (the stacked phone layout starts here)
+        sm: { max: '640px' }, // ≤ 640px (phones)
       },
     },
   },

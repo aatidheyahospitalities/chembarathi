@@ -55,7 +55,7 @@ export default function ArticleHero({
   }, []);
 
   return (
-    <div className="relative aspect-[16/7] w-full overflow-hidden md:!aspect-[3/2] xs:!aspect-[4/5]">
+    <div className="relative aspect-[16/7] w-full overflow-hidden md:!aspect-[3/2] sm:!aspect-[4/5]">
       {/* Taller than the frame and pulled up by half the excess, so the
           starting crop is centred and there is room to travel both ways. */}
       <div ref={ref} className="absolute inset-x-0 -top-[10%] h-[120%]">

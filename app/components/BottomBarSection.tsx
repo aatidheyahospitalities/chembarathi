@@ -65,7 +65,7 @@ export default function BottomBarSection() {
               '_blank'
             )
           }
-          className="px-(--spacing-padding-10x)! text-lg-regular! text-secondary-1000! py-(--spacing-padding-3x)! rounded-full! bg-(--typography-color-secondary-100)! hover:cursor-pointer"
+          className="px-(--spacing-padding-10x)! text-lg-regular! text-secondary-1000! py-(--spacing-padding-3x)! rounded-full! bg-(--typography-color-secondary-100)! shrink-0 whitespace-nowrap hover:cursor-pointer"
         >
           Book Your Stay Today
         </button>
@@ -75,7 +75,7 @@ export default function BottomBarSection() {
       <div className="flex flex-col section-wrapper gap-(--spacing-padding-10x)! xs:!gap-(--spacing-padding-8x)!">
         <nav
           aria-label="Footer"
-          className="grid grid-cols-4 gap-[52px] md:!grid-cols-2 xs:!grid-cols-1"
+          className="grid grid-cols-4 gap-[52px] md:!grid-cols-2 sm:!grid-cols-1"
         >
           {SITE_SECTIONS.map(section => (
             <Column key={section.title} title={section.title}>
@@ -110,16 +110,16 @@ export default function BottomBarSection() {
           Chembarathi
         </span>
 
-        <div className="flex justify-between xs:!flex-col-reverse xs:!gap-[24px]">
+        <div className="flex items-center justify-between gap-8 xs:!items-start xs:!flex-col-reverse xs:!gap-[24px]">
           <span
-            className="text-xl-regular xs:!text-md-regular"
+            className="text-xl-regular lg:!text-md-regular leading-normal!"
             style={{ color: 'var(--typography-color-primary-400)' }}
           >
             © {new Date().getFullYear()} Chembarathi Wayanad. All Rights
             Reserved.
           </span>
 
-          <div className="flex gap-12 xs:!gap-[12px] xs:!flex-col">
+          <div className="flex shrink-0 gap-12 lg:!gap-6 sm:!gap-[12px] sm:!flex-col">
             {POLICY_LABELS.map(label => {
               const href = getPolicyFooterHref(label);
 
@@ -132,7 +132,7 @@ export default function BottomBarSection() {
                     event.preventDefault();
                     void navigateToPolicyLink(href, router, pathname);
                   }}
-                  className="text-xl-regular xs:!text-md-regular text-left cursor-pointer hover:opacity-70 transition"
+                  className="text-xl-regular lg:!text-md-regular text-left whitespace-nowrap cursor-pointer hover:opacity-70 transition"
                   style={{ color: 'var(--typography-color-primary-400)' }}
                 >
                   {label}

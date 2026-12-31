@@ -40,9 +40,9 @@ export default function commonSection({
         {image.slice(0, 6).map((img, index) => {
           // Define span for each image position with responsive breakpoints
           const spanClasses = [
-            'xs:!col-span-3 3xl:col-span-3 3xl:col-span-3', // Image 1: narrow
-            'xs:!col-span-3 3xl:col-span-5 3xl:col-span-5', // Image 2: widest
-            'xs:!col-span-3 3xl:col-span-4 3xl:col-span-4', // Image 3: wider
+            'xs:!col-span-1 sm:!col-span-3 3xl:col-span-3', // Image 1: narrow
+            'xs:!col-span-1 sm:!col-span-3 3xl:col-span-5', // Image 2: widest
+            'xs:!col-span-1 sm:!col-span-3 3xl:col-span-4', // Image 3: wider
             'xs:!col-span-5 3xl:col-span-5 3xl:col-span-5', // Image 4: widest
             'xs:!col-span-3 3xl:col-span-3 3xl:col-span-3', // Image 5: narrow
             'xs:!col-span-4 3xl:col-span-4 3xl:col-span-4', // Image 6: wider
@@ -51,7 +51,7 @@ export default function commonSection({
           return (
             <div
               key={index + 1}
-              className={`relative w-full h-full ${spanClasses[index]} ${index >= 3 ? 'xs:!hidden' : `${index === 1 ? 'xs:aspect-[3/4]' : 'xs:aspect-video'}`}`}
+              className={`relative w-full h-full ${spanClasses[index]} ${index >= 3 ? 'xs:!hidden' : `xs:aspect-[3/4] ${index === 1 ? '' : 'sm:aspect-video'}`}`}
             >
               <Image
                 src={img.url}

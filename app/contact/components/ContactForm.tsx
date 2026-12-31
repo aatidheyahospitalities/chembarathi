@@ -248,7 +248,7 @@ export default function ContactForm() {
 
       <form onSubmit={handleSubmit} noValidate>
         <div className="flex items-end gap-(--spacing-padding-3x)">
-          <label className="flex-1">
+          <label className="min-w-0 flex-1">
             <span className="sr-only">{step.prompt}</span>
 
             {step.type === 'textarea' ? (

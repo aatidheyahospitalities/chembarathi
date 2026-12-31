@@ -44,7 +44,7 @@ export default function ContactPage() {
        down with. The bottom padding is cut to 40px for the same reason the
        top was: this row is meant to sit on the bottom edge of the screen, and
        the section default of 96px held it well clear of it. */
-    <div className="section-wrapper flex min-h-screen flex-col justify-between gap-(--spacing-padding-16x) pt-[89px]! pb-(--spacing-padding-10x)! xs:!gap-(--spacing-padding-10x)">
+    <div className="section-wrapper flex min-h-screen flex-col justify-between gap-(--spacing-padding-16x) pt-[89px]! lg:!pt-[136px] sm:!pt-[112px] pb-(--spacing-padding-10x)! xs:!gap-(--spacing-padding-10x)">
       <JsonLd
         graph={[
           resortNode,
@@ -57,11 +57,11 @@ export default function ContactPage() {
           breadcrumbNode(PAGE_SEO.contact.path, 'Contact'),
         ]}
       />
-      {/* Ordered second below `md`, so a phone leads with the wordmark and
+      {/* Ordered second below `lg`, so a phone or tablet leads with the wordmark and
             the form rather than with three lines of small print. */}
       <ContactDetails />
 
-      <div className="flex items-end justify-between gap-(--spacing-padding-16x) md:!order-first md:!flex-col md:!items-stretch md:!gap-(--spacing-padding-10x)">
+      <div className="flex items-end justify-between gap-(--spacing-padding-16x) lg:!order-first lg:!flex-col lg:!items-stretch lg:!gap-(--spacing-padding-10x)">
         {/* Sized in `vw` rather than from the type scale: this is the same
               oversized wordmark treatment the footer uses, and at 144px the
               `display` token would leave most of the line empty on a wide
@@ -82,7 +82,7 @@ export default function ContactPage() {
           {contactWordmark}
         </h1>
 
-        <div className="w-[460px] shrink-0 xl:!w-[400px] md:!w-full">
+        <div className="w-[460px] shrink-0 xl:!w-[400px] lg:!w-full lg:!max-w-[620px]">
           <ContactForm />
         </div>
       </div>

@@ -42,6 +42,12 @@ body {
 
 @config "../tailwind.config.js";
 
+/* Drop Tailwind's default screen sizes. Ours are in tailwind.config.js, and the
+   defaults made laptop rules load after phone rules and win on phones. */
+@theme {
+  --breakpoint-*: initial;
+}
+
 /* replaces @tailwind base */
 @import 'tailwindcss/preflight';
 

@@ -79,7 +79,7 @@ export default function UserReviewCard({
             onClick={() => setExpanded(open => !open)}
             aria-expanded={expanded}
             aria-controls={bodyId}
-            className="text-md-regular text-(--typography-color-secondary-500) underline underline-offset-4 hover:text-(--typography-color-secondary-100) transition-colors duration-200 cursor-pointer"
+            className="text-md-regular text-(--typography-color-secondary-500)! underline underline-offset-4 hover:text-(--typography-color-secondary-100) transition-colors duration-200 cursor-pointer"
           >
             {expanded ? 'Read Less' : 'Read More'}
           </button>

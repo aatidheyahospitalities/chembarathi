@@ -48,9 +48,9 @@ export function DataTable({
 }>) {
   return (
     <div className="flex flex-col gap-(--spacing-padding-5x)">
-      <table className="w-full border-collapse sm:!block">
+      <table className="w-full border-collapse md:!block">
         <caption className="sr-only">{caption}</caption>
-        <thead className="sm:!hidden">
+        <thead className="md:!hidden">
           <tr>
             {head.map(label => (
               <th
@@ -63,15 +63,15 @@ export function DataTable({
             ))}
           </tr>
         </thead>
-        <tbody className="sm:!block">
+        <tbody className="md:!block">
           {rows.map((cells, index) => (
-            <tr key={index} className={`${row} sm:!block sm:!py-4`}>
+            <tr key={index} className={`${row} md:!block md:!py-4`}>
               {cells.map((value, column) =>
                 column === 0 ? (
                   <th
                     key={column}
                     scope="row"
-                    className={`${cell} text-(--typography-color-secondary-100) sm:!block sm:!py-1`}
+                    className={`${cell} text-(--typography-color-secondary-100) md:!block md:!py-1`}
                   >
                     {value}
                   </th>
@@ -79,8 +79,8 @@ export function DataTable({
                   <td
                     key={column}
                     data-label={head[column]}
-                    className={`${cell} text-(--typography-color-secondary-800) sm:!flex sm:!gap-4 sm:!py-1 sm:!pr-0 sm:before:w-[36%] sm:before:shrink-0 sm:before:text-(--typography-color-primary-100) sm:before:content-[attr(data-label)] ${
-                      value ? '' : 'sm:!hidden'
+                    className={`${cell} text-(--typography-color-secondary-800) md:!flex md:!gap-4 md:!py-1 md:!pr-0 md:before:w-[36%] md:before:shrink-0 md:before:text-(--typography-color-primary-100) md:before:content-[attr(data-label)] ${
+                      value ? '' : 'md:!hidden'
                     }`}
                   >
                     <span>{value}</span>
