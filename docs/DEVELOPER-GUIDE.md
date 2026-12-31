@@ -71,6 +71,6 @@ Tailwind v4 with a JS config bridged in via `@config "../tailwind.config.js"` fr
 
 ## Hosting and page cache
 
-- `wrangler.jsonc` holds the Cloudflare settings. `wrangler deploy` builds the site itself through `build.command`. Keep the file free of comments: the preview command reads it with `JSON.parse`.
+- `wrangler.jsonc` holds the Cloudflare settings. Cloudflare runs `npm run build`, which makes the finished site in `.open-next`, and then `wrangler deploy`. Keep the file free of comments: the preview command reads it with `JSON.parse`.
 - `worker-entry.mjs` is the entry point. It decides which pages Cloudflare may keep in the cache in front of the worker. Pages with `revalidate = 600` refresh about every 10 minutes when someone visits; the rest stay until the next deploy.
 - The free plan allows 10 ms of processing per request and 100,000 requests a day. Pages served from the cache use no processing time, but every request counts towards the daily number.
