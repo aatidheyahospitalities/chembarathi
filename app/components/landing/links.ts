@@ -21,9 +21,9 @@ const PAGES = {
     note: 'Rooms for couples and what to arrange',
   },
   couples: {
-    label: 'Couples and house rules',
+    label: 'Couple resort in Wayanad',
     href: '/couples-policy-faq',
-    note: 'Check-in, ID, meals and cancellation',
+    note: 'Rooms for two, privacy and house rules',
   },
   location: {
     label: 'How to reach us',

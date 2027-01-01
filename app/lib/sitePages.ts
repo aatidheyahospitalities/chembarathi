@@ -77,9 +77,9 @@ export const SITE_SECTIONS: SiteSection[] = [
         note: 'The shared pool, who can use it and which room overlooks it.',
       },
       {
-        label: 'Couples and House Rules',
+        label: 'Couple Resort and House Rules',
         href: '/couples-policy-faq',
-        note: 'Check-in, ID, visitors, meals and cancellation.',
+        note: 'Rooms for two, privacy, things to do nearby, and the house rules.',
       },
       {
         label: 'Guest Reviews',

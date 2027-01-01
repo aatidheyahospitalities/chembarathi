@@ -61,7 +61,7 @@ const faq = toFaq([
   ],
   [
     'Can we cross Bandipur at night?',
-    'No. The forest road is closed to general traffic at night, so plan to reach it in daylight. Check the current gate hours before you leave.',
+    'No. The road through Bandipur is closed to private vehicles from 9 PM to 6 AM. Plan to cross it in daylight, and check the hours again before you leave.',
   ],
   [
     'Do you arrange a pickup?',

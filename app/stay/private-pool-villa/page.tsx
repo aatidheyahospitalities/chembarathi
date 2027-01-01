@@ -13,7 +13,13 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import { RESORT, ROOM_AMENITIES, STAYS, STAY_LIST } from '@/app/lib/resort';
+import {
+  RESORT,
+  ROOM_AMENITIES,
+  STAYS,
+  STAY_LIST,
+  type StayKey,
+} from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -37,6 +43,12 @@ export const metadata: Metadata = buildMetadata({
   imageAlt:
     'Private Pool Villa bedroom with glass doors open to the garden deck',
 });
+
+/** What only the guests in the room use. */
+const YOURS_ALONE: Partial<Record<StayKey, string>> = {
+  villa: 'The pool',
+  suite: 'The jacuzzi',
+};
 
 const faq = toFaq([
   [
@@ -163,12 +175,12 @@ export default function PrivatePoolVillaPage() {
 
       <Section
         eyebrow="Compare"
-        title="Which stay has a private pool?"
-        description="Only the Private Pool Villa has a pool of its own. Every guest at the resort can use the shared infinity pool. If you would rather have a jacuzzi and a four-poster bed, choose the Honeymoon Suite."
+        title="Private pool, jacuzzi or shared pool?"
+        description="The Private Pool Villa has a pool of its own. The Honeymoon Suite has its own jacuzzi and a four-poster bed. Every guest at the resort can use the shared infinity pool."
       >
         <DataTable
-          caption="Private pool, view and guest limit for each stay"
-          head={['Stay', 'Own pool', 'What is special', 'Guests']}
+          caption="What is private in each stay, with the guest limit"
+          head={['Stay', 'Yours alone', 'What is special', 'Guests']}
           rows={STAY_LIST.map(stay => [
             stay.key === 'villa' ? (
               stay.name
@@ -181,7 +193,7 @@ export default function PrivatePoolVillaPage() {
                 {stay.name}
               </Link>
             ),
-            stay.key === 'villa' ? 'Yes' : 'No, shared infinity pool',
+            YOURS_ALONE[stay.key] ?? 'Your balcony',
             stay.features.join(', '),
             `Up to ${stay.maxGuests}`,
           ])}

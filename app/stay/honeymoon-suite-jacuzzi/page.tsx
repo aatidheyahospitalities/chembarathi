@@ -40,7 +40,7 @@ export const metadata: Metadata = buildMetadata({
 const faq = toFaq([
   [
     'Is there a resort in Wayanad with a private jacuzzi room?',
-    'Yes. The Honeymoon Suite at Chembarathi in Vaduvanchal, Wayanad, has its own jacuzzi. It is the only one of our six stays with one.',
+    'Yes. The Honeymoon Suite at Chembarathi in Vaduvanchal, Wayanad, has its own jacuzzi, used only by the guests in the suite.',
   ],
   [
     'Is the jacuzzi private to the suite?',

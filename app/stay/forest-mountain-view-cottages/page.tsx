@@ -64,7 +64,7 @@ const faq = toFaq([
   ],
   [
     'Does "Pool & Mountain View" mean a private pool?',
-    'No. It means you can see the shared infinity pool from the cottage. The stay with its own pool is the Private Pool Villa.',
+    'No. It means you can see the shared infinity pool from the cottage. If you want a pool to yourselves, look at the Private Pool Villa.',
   ],
   [
     'Which cottage is best for a small family?',

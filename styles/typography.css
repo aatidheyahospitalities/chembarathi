@@ -368,6 +368,10 @@ h6,
   margin-block: var(--spacing-padding-16x);
 }
 
+.article-body .article-table {
+  overflow-x: auto;
+}
+
 .article-body table {
   width: 100%;
   border-collapse: collapse;
@@ -392,6 +396,10 @@ h6,
   .article-body li,
   .article-body blockquote {
     font-size: var(--typography-font-size-body-body-lg);
+  }
+
+  .article-body .article-table table {
+    min-width: 600px;
   }
 
   .article-body h2 {
