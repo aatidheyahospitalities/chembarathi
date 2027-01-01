@@ -15,9 +15,10 @@ type EmbeddedAsset = ContentfulAssetType & { sys: { id: string } };
  *
  * Structural nodes fall through to the renderer's default HTML, which
  * `.article-body` in styles/typography.css then styles with the design tokens.
- * Only three things need overriding: bold (the default emits `<b>`, and the
+ * Four things need overriding: bold (the default emits `<b>`, and the
  * stylesheet targets `<strong>`), embedded images (the default renders
- * nothing), and hyperlinks (external ones need rel/target).
+ * nothing), tables (they scroll sideways on a phone), and hyperlinks (external
+ * ones need rel/target, and links to our own pages stay in the same tab).
  */
 export default function ArticleBody({
   content,
@@ -42,6 +43,13 @@ export default function ArticleBody({
          article is a section heading. Styled to look the same as before. */
       [BLOCKS.HEADING_1]: (_node, children) => (
         <h2 className="article-heading-1">{children}</h2>
+      ),
+      [BLOCKS.TABLE]: (_node, children) => (
+        <div className="article-table" tabIndex={0}>
+          <table>
+            <tbody>{children}</tbody>
+          </table>
+        </div>
       ),
       [BLOCKS.EMBEDDED_ASSET]: node => {
         const asset = assets.get(node.data?.target?.sys?.id);
@@ -68,7 +76,10 @@ export default function ArticleBody({
       },
 
       [INLINES.HYPERLINK]: (node, children) => {
-        const uri: string = node.data?.uri ?? '';
+        const uri = String(node.data?.uri ?? '').replace(
+          /^https:\/\/(www\.)?chembarathi\.com(?=\/)/,
+          ''
+        );
         const isExternal = /^https?:\/\//.test(uri);
 
         return (

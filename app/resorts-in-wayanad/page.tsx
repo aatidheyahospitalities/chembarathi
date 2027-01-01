@@ -20,7 +20,7 @@ import {
 } from '@/app/lib/schema';
 
 const PATH = '/resorts-in-wayanad';
-const TITLE = 'Resorts in Wayanad: Which Area to Stay In | Chembarathi';
+const TITLE = 'Resorts in Wayanad: Which Area Is Best to Stay In?';
 const DESCRIPTION =
   'Looking at resorts in Wayanad? Compare Vythiri, Kalpetta, Meppadi, Sulthan Bathery, Ambalavayal and Mananthavady, and see what to ask before you book.';
 const HERO = '/gallery/masonry/8.jpg';
@@ -81,7 +81,7 @@ const AREAS = [
 
 const faq = toFaq([
   [
-    'Which area is best for resorts in Wayanad?',
+    'Which part of Wayanad is best to stay in?',
     'It depends on your plan. Vythiri has the best-known resorts and is closest to Kozhikode. Kalpetta is the most central. Ambalavayal and Vaduvanchal are quieter and close to Edakkal Caves. Mananthavady suits a trip to Thirunelli and Tholpetty.',
   ],
   [
@@ -94,7 +94,7 @@ const faq = toFaq([
   ],
   [
     'How many days do you need in Wayanad?',
-    'Two nights is enough for one side of the district. Take three if you want to see both Vythiri and the Edakkal side, because the roads are slow and winding.',
+    'Two days and two nights is enough for one side of the district. Take three if you want to see both Vythiri and the Edakkal side, because the roads are slow and winding.',
   ],
   [
     'Which resorts in Wayanad have a private pool?',
@@ -140,6 +140,48 @@ export default function ResortsInWayanadPage() {
           head={['Area', 'Good for', 'Close to', 'Good to know']}
           rows={AREAS}
           note="Distances from Kozhikode are from Kerala Tourism. Opening days and permits change with the weather, so check before you travel."
+        />
+      </Section>
+
+      <Section
+        eyebrow="For couples"
+        title="Where to stay in Wayanad for couples"
+        description="Decide how you want to spend the day, then pick the area. This is about location only. We have not ranked any resort."
+      >
+        <FactsTable
+          caption="Where to stay in Wayanad for couples, by the kind of trip"
+          rows={[
+            [
+              'Quiet, with one outing a day',
+              'Ambalavayal and Vaduvanchal, close to Edakkal Caves',
+            ],
+            [
+              'The shortest drive from Kozhikode',
+              'Vythiri and Lakkidi, where you will find the most company',
+            ],
+            [
+              'Tea estates and walks',
+              'Meppadi. Check which treks are open first',
+            ],
+            [
+              'Coming from Bangalore or Mysore',
+              'Sulthan Bathery, or Ambalavayal and Vaduvanchal a little further on',
+            ],
+            [
+              'Lake views and boating',
+              'Padinjarathara, near Banasura Sagar Dam',
+            ],
+            [
+              'Our own rooms for two',
+              <Link
+                key="couples"
+                href="/couples-policy-faq"
+                className={linkClass}
+              >
+                Couple resort in Vaduvanchal, Wayanad
+              </Link>,
+            ],
+          ]}
         />
       </Section>
 
