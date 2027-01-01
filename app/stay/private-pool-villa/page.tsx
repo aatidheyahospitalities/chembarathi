@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import JsonLd from '@/app/components/JsonLd';
+import ActionLinks from '@/app/components/landing/ActionLinks';
 import FaqList from '@/app/components/landing/FaqList';
-import { FactsTable } from '@/app/components/landing/FactsTable';
+import { DataTable, FactsTable } from '@/app/components/landing/FactsTable';
 import PageHero from '@/app/components/landing/PageHero';
 import RelatedPages from '@/app/components/landing/RelatedPages';
 import Section from '@/app/components/landing/Section';
@@ -12,14 +13,7 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import {
-  RATES_CHECKED,
-  RESORT,
-  ROOM_AMENITIES,
-  STAYS,
-  rupees,
-  withGst,
-} from '@/app/lib/resort';
+import { RESORT, ROOM_AMENITIES, STAYS, STAY_LIST } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -31,10 +25,9 @@ import {
 const PATH = '/stay/private-pool-villa';
 const TITLE = 'Private Pool Villa in Wayanad | Chembarathi Resort';
 const DESCRIPTION =
-  'A private pool villa for couples and honeymoons at Chembarathi, Vaduvanchal, Wayanad. See photos, what is included and the price with GST.';
+  'A private pool villa for couples and honeymoons at Chembarathi, Vaduvanchal, Wayanad. See photos, what is included and how to check rates.';
 
 const villa = STAYS.villa;
-const total = rupees(withGst(villa.rate));
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
@@ -47,12 +40,16 @@ export const metadata: Metadata = buildMetadata({
 
 const faq = toFaq([
   [
+    'Does Chembarathi have a villa with a private pool in Wayanad?',
+    'Yes. The Private Pool Villa at Chembarathi in Vaduvanchal, Wayanad, has a pool outside the bedroom that is used only by the guests in the villa.',
+  ],
+  [
     'Is the pool only for villa guests?',
     'Yes. The pool belongs to the villa and is used by the guests staying in it. The larger infinity pool is separate and is shared by everyone staying at the resort.',
   ],
   [
     'How much does the Private Pool Villa cost?',
-    `The villa is ${rupees(villa.rate)} a night plus 18% GST, which comes to ${total}. Breakfast is included. We last checked this rate on ${RATES_CHECKED}. The booking page shows the rate for your dates.`,
+    'The villa is priced per night for two, and the rate depends on your dates. Breakfast and the villa pool are included. GST and an extra bed are charged separately. The booking page shows the current rate for your dates.',
   ],
   [
     'How many people can stay in the villa?',
@@ -93,13 +90,13 @@ export default function PrivatePoolVillaPage() {
         description="A villa for two in Vaduvanchal, with a pool outside the bedroom that nobody else uses."
         image="/Rooms/Private Pool Villa.jpg"
         imageAlt="Private Pool Villa bedroom with glass doors to the garden deck"
-        topic="the Private Pool Villa"
+        rateFor="the Private Pool Villa"
       />
 
       <Section
         eyebrow="Facts"
         title="The villa at a glance"
-        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad. Its Private Pool Villa is a stay for two, with a pool used only by the guests in the villa. It costs ${rupees(villa.rate)} a night plus GST (${total} in total), with breakfast.`}
+        description="Chembarathi is a boutique resort in Vaduvanchal, Wayanad, and this is its private pool villa. It is a stay for two, with a pool used only by the guests in the villa, and breakfast is included."
       >
         <FactsTable
           caption="Private Pool Villa facts"
@@ -107,8 +104,7 @@ export default function PrivatePoolVillaPage() {
             ['Best for', 'Couples, honeymoons and anniversaries'],
             ['Guests', 'Two, or three with an extra bed'],
             ['Pool', 'Private to the villa'],
-            ['Price per night', `${rupees(villa.rate)} plus 18% GST`],
-            ['Total with GST', total],
+            ['Rate', 'Depends on your dates. GST is extra'],
             ['Breakfast', 'Included, served at the restaurant'],
             ['In the room', ROOM_AMENITIES.join(', ')],
             [
@@ -116,9 +112,9 @@ export default function PrivatePoolVillaPage() {
               `From ${RESORT.checkIn}, and by ${RESORT.checkOut}`,
             ],
             ['Parking', 'Free, on the property'],
-            ['Rate checked', RATES_CHECKED],
           ]}
         />
+        <ActionLinks rateFor="the Private Pool Villa" />
       </Section>
 
       <PanelGroup>
@@ -167,21 +163,28 @@ export default function PrivatePoolVillaPage() {
 
       <Section
         eyebrow="Compare"
-        title="Pool villa or jacuzzi suite?"
-        description="Choose the villa if you want your own pool outdoors. Choose the Honeymoon Suite if you would rather have a jacuzzi and a four-poster bed. Guests in both can use the shared infinity pool."
+        title="Which stay has a private pool?"
+        description="Only the Private Pool Villa has a pool of its own. Every guest at the resort can use the shared infinity pool. If you would rather have a jacuzzi and a four-poster bed, choose the Honeymoon Suite."
       >
-        <FactsTable
-          caption="Private Pool Villa and Honeymoon Suite compared"
-          rows={[
-            [
-              'Private Pool Villa',
-              `Own pool. ${rupees(villa.rate)} a night plus GST`,
-            ],
-            [
-              'Honeymoon Suite',
-              `Own jacuzzi. ${rupees(STAYS.suite.rate)} a night plus GST`,
-            ],
-          ]}
+        <DataTable
+          caption="Private pool, view and guest limit for each stay"
+          head={['Stay', 'Own pool', 'What is special', 'Guests']}
+          rows={STAY_LIST.map(stay => [
+            stay.key === 'villa' ? (
+              stay.name
+            ) : (
+              <Link
+                key={stay.key}
+                href={stay.path}
+                className="underline! underline-offset-4"
+              >
+                {stay.name}
+              </Link>
+            ),
+            stay.key === 'villa' ? 'Yes' : 'No, shared infinity pool',
+            stay.features.join(', '),
+            `Up to ${stay.maxGuests}`,
+          ])}
         />
       </Section>
 

@@ -1,4 +1,4 @@
-import { STAYS, rupees } from './resort';
+import { STAYS } from './resort';
 
 /**
  * Every page of the site, grouped as in the footer. The footer, the site map
@@ -17,8 +17,6 @@ export type SiteSection = { title: string; pages: SitePage[] };
 
 const { villa, suite, poolMountain, mountain, forest, lawn } = STAYS;
 
-const price = (rate: number) => `${rupees(rate)} a night plus GST.`;
-
 export const SITE_SECTIONS: SiteSection[] = [
   {
     title: 'Suites & Cottages',
@@ -26,37 +24,37 @@ export const SITE_SECTIONS: SiteSection[] = [
       {
         label: villa.name,
         href: villa.path,
-        note: `A villa for two with its own pool. ${price(villa.rate)}`,
+        note: 'A villa for two with its own pool.',
       },
       {
         label: suite.name,
         href: suite.path,
-        note: `A four-poster bed and a private jacuzzi. ${price(suite.rate)}`,
+        note: 'A four-poster bed and a private jacuzzi.',
       },
       {
         label: poolMountain.name,
         href: poolMountain.path,
-        note: `Looks out on the shared infinity pool and the mountain. ${price(poolMountain.rate)}`,
+        note: 'Looks out on the shared infinity pool and the mountain.',
       },
       {
         label: mountain.name,
         href: mountain.path,
-        note: `A balcony facing the mountain. ${price(mountain.rate)}`,
+        note: 'A balcony facing the mountain.',
       },
       {
         label: forest.name,
         href: forest.path,
-        note: `On the forest side of the resort. ${price(forest.rate)}`,
+        note: 'On the forest side of the resort.',
       },
       {
         label: lawn.name,
         href: lawn.path,
-        note: `Looks onto the garden and lawn. ${price(lawn.rate)}`,
+        note: 'Looks onto the garden and lawn.',
       },
       {
         label: 'Room Rates',
         href: '/rates',
-        note: 'All six stays with GST and breakfast, and how to book.',
+        note: 'What each stay includes, offers, cancellation and how to see the rate for your dates.',
       },
     ],
   },
@@ -66,7 +64,7 @@ export const SITE_SECTIONS: SiteSection[] = [
       {
         label: 'Honeymoon Resort & Packages',
         href: '/honeymoon',
-        note: 'Two-night prices for couples, and what we can arrange.',
+        note: 'Rooms for couples, what is included and what we can arrange.',
       },
       {
         label: 'Resorts in Wayanad: Where to Stay',

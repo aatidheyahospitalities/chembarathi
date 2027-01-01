@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import JsonLd from '@/app/components/JsonLd';
+import ActionLinks from '@/app/components/landing/ActionLinks';
 import FaqList from '@/app/components/landing/FaqList';
 import { DataTable, FactsTable } from '@/app/components/landing/FactsTable';
 import PageHero from '@/app/components/landing/PageHero';
@@ -12,7 +13,7 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import { RATES_CHECKED, STAYS, rupees, withGst } from '@/app/lib/resort';
+import { STAYS } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -21,9 +22,9 @@ import {
 } from '@/app/lib/schema';
 
 const PATH = '/honeymoon';
-const TITLE = 'Honeymoon Resort in Wayanad: Package Prices | Chembarathi';
+const TITLE = 'Honeymoon Resort in Wayanad: Plan Your Package | Chembarathi';
 const DESCRIPTION =
-  'Romantic resort in Wayanad for a honeymoon or anniversary stay. Private pool, jacuzzi, candlelight dinner, floating breakfast. Two-night prices with GST.';
+  'Romantic resort in Wayanad for a honeymoon or anniversary stay. Private pool, jacuzzi, candlelight dinner and floating breakfast. Plan your package.';
 const IMAGE = '/pages/infinity-pool-valley.jpg';
 
 export const metadata: Metadata = buildMetadata({
@@ -35,7 +36,6 @@ export const metadata: Metadata = buildMetadata({
     'Bed with towel swans, facing a balcony and the mountain at Chembarathi',
 });
 
-const NIGHTS = 2;
 const rooms = [STAYS.villa, STAYS.suite, STAYS.poolMountain, STAYS.mountain];
 
 const SUITS: Record<string, string> = {
@@ -45,8 +45,6 @@ const SUITS: Record<string, string> = {
   mountain: 'The mountain from your bed',
 };
 
-const twoNights = (rate: number) => rupees(withGst(rate) * NIGHTS);
-
 const faq = toFaq([
   [
     'Is Wayanad good for a honeymoon?',
@@ -54,11 +52,11 @@ const faq = toFaq([
   ],
   [
     'What is the price of a Wayanad honeymoon package?',
-    `Two nights with breakfast come to ${twoNights(STAYS.villa.rate)} in the Private Pool Villa and ${twoNights(STAYS.suite.rate)} in the Honeymoon Suite with Jacuzzi, including GST. A Premium Cottage with Mountain View is ${twoNights(STAYS.mountain.rate)}. Rates checked on ${RATES_CHECKED}.`,
+    'The price of a honeymoon stay at Chembarathi depends on the room, your dates and the number of nights. Breakfast is included and GST is extra. Candlelight dinner and floating breakfast are added at extra cost. Message us for the full cost of your plan.',
   ],
   [
     'What is included?',
-    'Your room, breakfast each morning, GST, parking, the infinity pool and forest walks when the weather allows. Lunch, dinner, decoration and special dinners are extra. Ask us about the floating breakfast.',
+    'Your room, breakfast each morning, parking, the infinity pool and forest walks when the weather allows. GST, lunch, dinner and decoration are extra. Candlelight dinner and floating breakfast can be arranged on request at extra cost.',
   ],
   [
     'Which room is better, the pool villa or the jacuzzi suite?',
@@ -74,7 +72,7 @@ const faq = toFaq([
   ],
   [
     'Can we book an anniversary stay?',
-    'Yes. The rooms and rates on this page are the same for an anniversary. Tell us the date when you book, so we can tell you what we can arrange for the evening.',
+    'Yes. An anniversary stay in Wayanad works the same way, with the same rooms. Tell us the date when you book, so we can tell you what we can arrange for the evening.',
   ],
   [
     'How many days do we need?',
@@ -106,37 +104,33 @@ export default function HoneymoonPage() {
       />
 
       <PageHero
-        eyebrow="Packages and prices"
+        eyebrow="Honeymoon packages"
         title="Honeymoon Resort in Wayanad"
         description="A romantic stay for a honeymoon or anniversary. Choose your room and your nights, and we will help with the rest."
         image="/cottages/deluxe-cottage-lawn-view.jpg"
         imageAlt="Cottage bedroom with towel swans on the bed and a balcony facing the mountain"
-        topic="a honeymoon stay"
+        rateFor="a honeymoon stay"
       />
 
       <Section
-        eyebrow="Price"
-        title="Honeymoon package for two nights"
-        description={`A two-night honeymoon at Chembarathi in Vaduvanchal, Wayanad, in a Premium Cottage costs ${twoNights(STAYS.mountain.rate)} for a couple, including GST and breakfast. The Private Pool Villa is ${twoNights(STAYS.villa.rate)} and the Honeymoon Suite with Jacuzzi is ${twoNights(STAYS.suite.rate)}.`}
+        eyebrow="Your package"
+        title="Plan a Wayanad honeymoon package"
+        description="Start with the room and the number of nights, then add what you want for the evenings. The Private Pool Villa has its own pool and the Honeymoon Suite has its own jacuzzi. Breakfast is included with every room. Candlelight dinner, floating breakfast and decoration are on request at extra cost."
       >
         <DataTable
-          caption="Two-night honeymoon prices by room"
-          head={[
-            'Room',
-            'Choose it for',
-            'One night with GST',
-            'Two nights with GST',
-          ]}
+          caption="Honeymoon rooms at Chembarathi compared"
+          head={['Room', 'Choose it for', 'Breakfast', 'On request']}
           rows={rooms.map(room => [
             <Link key={room.key} href={room.path} className={linkClass}>
               {room.name}
             </Link>,
             SUITS[room.key],
-            rupees(withGst(room.rate)),
-            twoNights(room.rate),
+            'Included',
+            'Candlelight dinner, floating breakfast, decoration',
           ])}
-          note={`Breakfast for two is included. Dinner and decoration are extra. Rates checked on ${RATES_CHECKED}. The booking page shows the rate for your dates.`}
+          note="Send us your dates on WhatsApp and we will reply with the full cost, including GST and anything you want arranged."
         />
+        <ActionLinks rateFor="a honeymoon stay" />
       </Section>
 
       <PanelGroup>
@@ -183,7 +177,7 @@ export default function HoneymoonPage() {
       <Section
         eyebrow="Compare"
         title="Comparing honeymoon resorts in Wayanad?"
-        description="Many honeymoon resorts in Wayanad describe themselves the same way. These are the points that change what you get for the money, with our answers."
+        description="Many honeymoon resorts in Wayanad describe themselves the same way. These are the points that change what you get, with our answers."
       >
         <FactsTable
           caption="How Chembarathi compares on the points that matter to couples"
@@ -200,9 +194,9 @@ export default function HoneymoonPage() {
                 Yes, in the Honeymoon Suite
               </Link>,
             ],
-            ['Tax and breakfast in the price', 'Yes, in the totals above'],
+            ['Breakfast', 'Included with every room'],
             ['Candlelight dinner', 'On request, at extra cost'],
-            ['Floating breakfast', 'On request. Ask us for the cost'],
+            ['Floating breakfast', 'On request, at extra cost'],
             ['Visitors', 'Only staying guests are allowed in the cottages'],
             [
               'Area',

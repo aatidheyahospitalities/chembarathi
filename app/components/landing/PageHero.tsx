@@ -10,6 +10,7 @@ export default function PageHero({
   image,
   imageAlt,
   topic,
+  rateFor,
 }: Readonly<{
   eyebrow: string;
   title: string;
@@ -17,7 +18,9 @@ export default function PageHero({
   image: string;
   imageAlt: string;
   /** Completes "I would like to know more about …" in the WhatsApp message. */
-  topic: string;
+  topic?: string;
+  /** Completes "please send me the rate for …" on pages about a stay. */
+  rateFor?: string;
 }>) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -41,7 +44,7 @@ export default function PageHero({
         <p className="text-body-lg font-secondary! text-white/90 max-w-2xl">
           {description}
         </p>
-        <ActionLinks topic={topic} centered />
+        <ActionLinks topic={topic} rateFor={rateFor} centered />
       </div>
     </section>
   );

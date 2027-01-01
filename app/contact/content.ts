@@ -37,7 +37,7 @@ export const contactDetails: ContactDetail[] = [
   },
   {
     label: 'Reservations',
-    lines: ['Book direct', 'Best available rate'],
+    lines: ['Book direct', 'Live rates for your dates'],
     href: 'https://bookingengine.stayflexi.com/?hotel_id=28009',
     external: true,
   },
