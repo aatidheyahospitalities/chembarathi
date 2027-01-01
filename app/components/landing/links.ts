@@ -13,12 +13,12 @@ const PAGES = {
   rates: {
     label: 'Room rates',
     href: '/rates',
-    note: 'All six stays, with GST and breakfast',
+    note: 'What is included, and how to see the rate',
   },
   honeymoon: {
     label: 'Honeymoon resort',
     href: '/honeymoon',
-    note: 'Two-night totals and what to arrange',
+    note: 'Rooms for couples and what to arrange',
   },
   couples: {
     label: 'Couples and house rules',

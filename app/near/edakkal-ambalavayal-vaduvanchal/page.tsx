@@ -12,7 +12,6 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import { HIGHEST_RATE, LOWEST_RATE, rupees } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -115,7 +114,7 @@ export default function NearbyPage() {
       <Section
         eyebrow="Distances"
         title="What is close to us"
-        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad, about 18 km from Edakkal Caves and 15 km from the Heritage Museum in Ambalavayal. Rooms cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST, with breakfast.`}
+        description="Chembarathi is a boutique resort in Vaduvanchal, Wayanad, about 18 km from Edakkal Caves and 15 km from the Heritage Museum in Ambalavayal. It has six stays, including a private pool villa, a jacuzzi suite and forest view cottages, all with breakfast."
       >
         <DataTable
           caption="Places near Chembarathi Wayanad"

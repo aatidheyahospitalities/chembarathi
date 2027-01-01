@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import JsonLd from '@/app/components/JsonLd';
+import ActionLinks from '@/app/components/landing/ActionLinks';
 import FaqList from '@/app/components/landing/FaqList';
 import { FactsTable } from '@/app/components/landing/FactsTable';
 import PageHero from '@/app/components/landing/PageHero';
@@ -11,14 +12,7 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import {
-  RATES_CHECKED,
-  RESORT,
-  ROOM_AMENITIES,
-  STAYS,
-  rupees,
-  withGst,
-} from '@/app/lib/resort';
+import { RESORT, ROOM_AMENITIES, STAYS } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -30,10 +24,9 @@ import {
 const PATH = '/stay/honeymoon-suite-jacuzzi';
 const TITLE = 'Honeymoon Suite with Jacuzzi in Wayanad | Chembarathi Resort';
 const DESCRIPTION =
-  'A resort in Wayanad with a private jacuzzi room for couples. The Honeymoon Suite has a four-poster bed and forest outside. See photos and price with GST.';
+  'A resort in Wayanad with a private jacuzzi room for couples. The Honeymoon Suite has a four-poster bed and forest outside. See photos and check rates.';
 
 const suite = STAYS.suite;
-const total = rupees(withGst(suite.rate));
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
@@ -46,12 +39,16 @@ export const metadata: Metadata = buildMetadata({
 
 const faq = toFaq([
   [
+    'Is there a resort in Wayanad with a private jacuzzi room?',
+    'Yes. The Honeymoon Suite at Chembarathi in Vaduvanchal, Wayanad, has its own jacuzzi. It is the only one of our six stays with one.',
+  ],
+  [
     'Is the jacuzzi private to the suite?',
     'Yes. The jacuzzi is part of the Honeymoon Suite and is used only by the guests staying in it.',
   ],
   [
     'How much is the Honeymoon Suite?',
-    `The suite is ${rupees(suite.rate)} a night plus 18% GST, which comes to ${total}. Breakfast is included. We last checked this rate on ${RATES_CHECKED}.`,
+    'The suite is priced per night for two, and the rate depends on your dates. Breakfast and the jacuzzi are included. GST, dinner and an extra bed are charged separately. The booking page shows the current rate for your dates.',
   ],
   [
     'Can the room be decorated before we arrive?',
@@ -88,13 +85,13 @@ export default function HoneymoonSuitePage() {
         description="A room for two with a four-poster bed, a jacuzzi and trees outside the glass doors."
         image={suite.image}
         imageAlt={suite.imageAlt}
-        topic="the Honeymoon Suite with Jacuzzi"
+        rateFor="the Honeymoon Suite with Jacuzzi"
       />
 
       <Section
         eyebrow="Facts"
         title="About the suite"
-        description={`Chembarathi is a boutique resort in Vaduvanchal, Wayanad. Its Honeymoon Suite is a room for two with its own jacuzzi. It costs ${rupees(suite.rate)} a night plus GST (${total} in total), with breakfast.`}
+        description="Chembarathi is a boutique resort in Vaduvanchal, Wayanad. Its Honeymoon Suite is a jacuzzi room for two, with a four-poster bed and a deck facing the trees. Breakfast is included."
       >
         <FactsTable
           caption="Honeymoon Suite facts"
@@ -103,17 +100,16 @@ export default function HoneymoonSuitePage() {
             ['Guests', 'Two, or three with an extra bed'],
             ['Jacuzzi', 'Private to the suite'],
             ['Bed', 'Four-poster double'],
-            ['Price per night', `${rupees(suite.rate)} plus 18% GST`],
-            ['Total with GST', total],
+            ['Rate', 'Depends on your dates. GST is extra'],
             ['Breakfast', 'Included, served at the restaurant'],
             ['In the room', ROOM_AMENITIES.join(', ')],
             [
               'Check-in and check-out',
               `From ${RESORT.checkIn}, and by ${RESORT.checkOut}`,
             ],
-            ['Rate checked', RATES_CHECKED],
           ]}
         />
+        <ActionLinks rateFor="the Honeymoon Suite with Jacuzzi" />
       </Section>
 
       <PanelGroup>

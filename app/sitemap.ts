@@ -8,10 +8,10 @@ import { PAGE_PATHS, SITE_MAP_PATH } from './lib/sitePages';
 export const revalidate = 600;
 
 /**
- * When the text or prices on the pages we write here last changed. The other
+ * When the text on the pages we write here last changed. The other
  * pages are edited in Contentful, so they carry no date.
  */
-const LAST_CHANGED = '2026-12-30';
+const LAST_CHANGED = '2027-01-01';
 const DATED =
   /^\/(stay|near|honeymoon|rates|infinity-pool|couples|location|resorts|reviews|gallery)/;
 

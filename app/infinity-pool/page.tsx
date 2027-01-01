@@ -12,7 +12,6 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import { STAYS, rupees } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -40,11 +39,11 @@ const faq = toFaq([
   ],
   [
     'Which room has a view of the pool?',
-    `The Premium Cottage with Pool & Mountain View, at ${rupees(STAYS.poolMountain.rate)} a night plus GST.`,
+    'The Premium Cottage with Pool & Mountain View. It looks out on the shared infinity pool and the mountain, and takes up to three guests.',
   ],
   [
     'Is there a room with its own pool?',
-    `Yes, the Private Pool Villa, at ${rupees(STAYS.villa.rate)} a night plus GST. Its pool is used only by the guests in the villa.`,
+    'Yes, the Private Pool Villa. Its pool is used only by the guests in the villa, who can also use the infinity pool.',
   ],
   [
     'Can children use the pool?',

@@ -11,15 +11,7 @@ import SectionHeading from '@/app/components/SectionHeading';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import {
-  HIGHEST_RATE,
-  LOWEST_RATE,
-  RATES_CHECKED,
-  RATES_STAY_MONTH,
-  STAY_LIST,
-  rupees,
-  withGst,
-} from '@/app/lib/resort';
+import { STAY_LIST } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -29,9 +21,9 @@ import {
 } from '@/app/lib/schema';
 
 const PATH = '/rates';
-const TITLE = 'Chembarathi Wayanad Resort Price, Room Rates and Booking';
+const TITLE = 'Chembarathi Wayanad Resort Price: Check Rates and Book';
 const DESCRIPTION =
-  'Chembarathi resort price list for all six stays in Wayanad, with GST and breakfast. Ask about weekday offers, see cancellation terms and make a booking.';
+  'Chembarathi resort price depends on your room and dates. See what each stay includes, check the live rate, ask about weekday offers and make a booking.';
 
 export const metadata: Metadata = buildMetadata({
   path: PATH,
@@ -41,16 +33,18 @@ export const metadata: Metadata = buildMetadata({
   imageAlt: 'Cottage bedroom at Chembarathi with a balcony facing the mountain',
 });
 
-const stays = [...STAY_LIST].sort((a, b) => a.rate - b.rate);
-
 const faq = toFaq([
   [
     'What is the price per night at Chembarathi Wayanad?',
-    `For ${RATES_STAY_MONTH}, rooms cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night before tax. With 18% GST that is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))}, breakfast included.`,
+    'The price per night at Chembarathi Wayanad depends on the room and your dates, so we do not list a fixed amount here. The booking page shows the current rate for each date. Breakfast is included and GST is extra.',
   ],
   [
-    'Is breakfast included?',
-    'Yes, the rates on this page are for a room with breakfast. Lunch, snacks and dinner are charged separately.',
+    'What is included in the room rate?',
+    'Breakfast is included in every stay, along with the infinity pool, garden, parking and forest walks in good weather. Lunch, snacks, dinner, laundry and extra beds are charged separately. GST is added to the room rate.',
+  ],
+  [
+    'What changes the rate?',
+    'The room you choose, your dates and any offer running at the time. Rooms are priced for two, so an extra bed adds to the cost.',
   ],
   [
     'Does the resort have weekday offers?',
@@ -62,7 +56,7 @@ const faq = toFaq([
   ],
   [
     'How do I book direct?',
-    'Use the Check Dates button to see live availability and book online, or message us on WhatsApp with your dates and we will help you choose a room.',
+    'Use the Check Dates and Rate button to see what is free on your dates and book online. You can also message us on WhatsApp with your dates, and we will send the rate with GST.',
   ],
 ]);
 
@@ -79,7 +73,7 @@ export default function RatesPage() {
           }),
           breadcrumbNode(PATH, 'Room rates'),
           faqNode(PATH, faq),
-          ...stays.map(stay => stayNode(stay)),
+          ...STAY_LIST.map(stay => stayNode(stay)),
         ]}
       />
 
@@ -87,16 +81,16 @@ export default function RatesPage() {
         <SectionHeading
           as="h1"
           eyebrow="Rates"
-          title="Chembarathi Wayanad Room Rates"
-          description={`Rooms at Chembarathi, a boutique resort in Wayanad, cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST, with breakfast. That is ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))} in total. The booking page always has the rate for your dates.`}
+          title="Chembarathi Wayanad Room Rates and Booking"
+          description="The price of a stay at Chembarathi, a boutique resort in Wayanad, depends on the room and your dates. The booking page shows the live rate, or message us and we will send it with GST. Breakfast is included in all six stays."
         >
-          <ActionLinks topic="room rates" />
+          <ActionLinks rateFor="my dates" />
         </SectionHeading>
 
         <DataTable
-          caption="Room rates for one night"
-          head={['Stay', 'Guests', 'Per night', 'GST (18%)', 'Total']}
-          rows={stays.map(stay => [
+          caption="The six stays at Chembarathi Wayanad"
+          head={['Stay', 'What is special', 'Guests', 'Breakfast']}
+          rows={STAY_LIST.map(stay => [
             <Link
               key={stay.key}
               href={stay.path}
@@ -104,12 +98,11 @@ export default function RatesPage() {
             >
               {stay.name}
             </Link>,
+            stay.features.join(', '),
             `Up to ${stay.maxGuests}`,
-            rupees(stay.rate),
-            rupees(withGst(stay.rate) - stay.rate),
-            rupees(withGst(stay.rate)),
+            'Included',
           ])}
-          note={`Room with breakfast, for a one-night stay in ${RATES_STAY_MONTH}. Checked on our booking page on ${RATES_CHECKED}. Rates for your dates may be different.`}
+          note="Rooms are priced for two. An extra bed is charged separately, and GST is added to the room rate."
         />
       </div>
 
@@ -127,7 +120,7 @@ export default function RatesPage() {
             ],
             [
               'Charged separately',
-              'Lunch, snacks, dinner, laundry and extra beds',
+              'GST, lunch, snacks, dinner, laundry and extra beds',
             ],
             ['Breakfast', '8:30 to 10 AM'],
             ['Lunch', '1 to 3 PM'],
@@ -135,6 +128,14 @@ export default function RatesPage() {
             ['Dinner', '8:30 to 10 PM'],
           ]}
         />
+      </Section>
+
+      <Section
+        eyebrow="Offers"
+        title="Weekday and long-stay offers"
+        description="Looking for a Wayanad resort weekday offer? Ours change through the year, and so do the offers for longer stays. Send us your dates and we will tell you if one is running."
+      >
+        <ActionLinks rateFor="a weekday or long stay" />
       </Section>
 
       <Section

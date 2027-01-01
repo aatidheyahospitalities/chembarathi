@@ -4,7 +4,9 @@ import { BOOKING_ENGINE_URL } from './rooms';
  * Published facts about the resort, used by the stay pages and by the
  * structured data. Change a number here and every page follows.
  *
- * Only put a fact here once the resort has published or confirmed it.
+ * Only put a fact here once the resort has published or confirmed it. Room
+ * rates are left out on purpose: they change by date and differ between booking
+ * sites, so pages link to the booking engine for the live rate.
  */
 
 export const RESORT = {
@@ -24,13 +26,6 @@ export const RESORT = {
   checkOut: '11 AM',
 } as const;
 
-/** GST on these room rates, as charged by the booking engine. */
-export const GST_RATE = 0.18;
-
-/** When the rates below were last read from the booking engine. */
-export const RATES_CHECKED = '29 December 2026';
-export const RATES_STAY_MONTH = 'February 2027';
-
 export type StayKey =
   | 'villa'
   | 'suite'
@@ -42,8 +37,6 @@ export type StayKey =
 export type Stay = {
   key: StayKey;
   name: string;
-  /** Per night for the room, with breakfast, before GST. */
-  rate: number;
   maxGuests: number;
   image: string;
   imageAlt: string;
@@ -60,7 +53,6 @@ export const STAYS: Record<StayKey, Stay> = {
   villa: {
     key: 'villa',
     name: 'Private Pool Villa',
-    rate: 14000,
     maxGuests: 3,
     image: '/cottages/private-pool-villa.jpg',
     imageAlt:
@@ -73,7 +65,6 @@ export const STAYS: Record<StayKey, Stay> = {
   suite: {
     key: 'suite',
     name: 'Honeymoon Suite with Jacuzzi',
-    rate: 18000,
     maxGuests: 3,
     image: '/cottages/honeymoon-suite-jacuzzi.jpg',
     imageAlt:
@@ -86,7 +77,6 @@ export const STAYS: Record<StayKey, Stay> = {
   poolMountain: {
     key: 'poolMountain',
     name: 'Premium Cottage with Pool & Mountain View',
-    rate: 9000,
     maxGuests: 3,
     image: '/cottages/premium-cottage-with-pool-and-mountain-view.jpg',
     imageAlt:
@@ -94,12 +84,11 @@ export const STAYS: Record<StayKey, Stay> = {
     path: `${COTTAGES}#pool-and-mountain-view`,
     summary:
       'A forest cottage in Vaduvanchal, Wayanad, with the shared infinity pool and the mountain in view.',
-    features: ['Mountain view', 'View of the infinity pool'],
+    features: ['Pool and mountain view'],
   },
   mountain: {
     key: 'mountain',
     name: 'Premium Cottage with Mountain View',
-    rate: 8500,
     maxGuests: 4,
     image: '/Rooms/Premium Cottage with Mountain View.png',
     imageAlt:
@@ -112,7 +101,6 @@ export const STAYS: Record<StayKey, Stay> = {
   forest: {
     key: 'forest',
     name: 'Deluxe Cottage with Forest View',
-    rate: 8500,
     maxGuests: 3,
     image: '/Rooms/Deluxe Cottage with Forest View.jpg',
     imageAlt: 'Deluxe Cottage bedroom with a timber ceiling and warm lighting',
@@ -124,7 +112,6 @@ export const STAYS: Record<StayKey, Stay> = {
   lawn: {
     key: 'lawn',
     name: 'Deluxe Cottage with Lawn View',
-    rate: 8000,
     maxGuests: 3,
     image: '/pages/forest-steps.jpg',
     imageAlt: 'Stone steps beside the lawn at Chembarathi',
@@ -136,17 +123,6 @@ export const STAYS: Record<StayKey, Stay> = {
 };
 
 export const STAY_LIST = Object.values(STAYS);
-
-export const LOWEST_RATE = Math.min(...STAY_LIST.map(stay => stay.rate));
-export const HIGHEST_RATE = Math.max(...STAY_LIST.map(stay => stay.rate));
-
-export function withGst(amount: number): number {
-  return Math.round(amount * (1 + GST_RATE));
-}
-
-export function rupees(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`;
-}
 
 /** In every room, from the resort's own room descriptions. */
 export const ROOM_AMENITIES = [

@@ -1,20 +1,11 @@
 import { SITE_NAME, SITE_URL } from '@/app/lib/metadata';
-import {
-  BOOKING_ENGINE_URL,
-  HIGHEST_RATE,
-  LOWEST_RATE,
-  RATES_CHECKED,
-  RESORT,
-  STAY_LIST,
-  rupees,
-  withGst,
-} from '@/app/lib/resort';
+import { BOOKING_ENGINE_URL, RESORT, STAY_LIST } from '@/app/lib/resort';
 import { POLICY_PAGE, SITE_SECTIONS } from '@/app/lib/sitePages';
 
 /**
  * A plain-text summary of the site for chat assistants and other tools that
  * ask for one. It is written from the same facts as the pages, so a changed
- * rate or a new page shows up here without editing this file.
+ * fact or a new page shows up here without editing this file.
  */
 export const dynamic = 'force-static';
 
@@ -30,18 +21,20 @@ export function GET() {
     `- Phone and WhatsApp: ${RESORT.phoneDisplay}`,
     `- Book direct: ${BOOKING_ENGINE_URL}`,
     `- Check-in from ${RESORT.checkIn}, check-out by ${RESORT.checkOut}`,
-    `- Rooms cost ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus 18% GST, with breakfast (checked ${RATES_CHECKED}; the booking page has the rate for each date)`,
+    `- Room rates change by room and date, so no fixed amount is listed here. The booking page has the current rate for each date: ${BOOKING_ENGINE_URL}`,
+    '- Included in every stay: breakfast, infinity pool, garden, parking, and forest walks in good weather',
+    '- Charged separately: GST, lunch, snacks, dinner, laundry and extra beds',
     '- Best suited to couples, honeymoons and anniversaries. Children are welcome. Pets are not allowed.',
     '- Nearest airport: Calicut (CCJ), about 104 km, 3 to 3.5 hours by road',
     '- Edakkal Caves are about 18 km away',
-    '- Candlelight dinner and floating breakfast can be arranged on request',
-    '- Free cancellation up to 14 days before check-in',
+    '- Candlelight dinner and floating breakfast can be arranged on request, at extra cost',
+    '- Cancellation: free 14 days or more before check-in, 50% from 7 to 14 days before, full amount inside 7 days',
     '',
-    '## Rooms and prices',
+    '## Rooms',
     '',
     ...STAY_LIST.map(
       stay =>
-        `- [${stay.name}](${SITE_URL}${stay.path}): ${stay.summary} Up to ${stay.maxGuests} guests. ${rupees(stay.rate)} a night plus GST, ${rupees(withGst(stay.rate))} in total.`
+        `- [${stay.name}](${SITE_URL}${stay.path}): ${stay.summary} Up to ${stay.maxGuests} guests. Breakfast included.`
     ),
     ...SITE_SECTIONS.slice(1).flatMap(section => [
       '',
@@ -52,7 +45,7 @@ export function GET() {
       ),
     ]),
     `- [${POLICY_PAGE.label}](${SITE_URL}${POLICY_PAGE.href}): ${POLICY_PAGE.note}`,
-    `- [Room Rates](${SITE_URL}/rates): All six stays with GST and breakfast, and how to book.`,
+    `- [Room Rates](${SITE_URL}/rates): What each stay includes, offers, cancellation, and where to see the current rate.`,
     '',
   ];
 

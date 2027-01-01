@@ -2,9 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import SectionHeading from '../SectionHeading';
-import { STAYS, rupees, type StayKey } from '@/app/lib/resort';
+import { STAYS, type StayKey } from '@/app/lib/resort';
 
-/** Links to other stays, each with its photograph and rate. */
+/** Links to other stays, each with its photograph and what sets it apart. */
 export default function StayCards({
   title,
   stays,
@@ -40,7 +40,8 @@ export default function StayCards({
                   {stay.name}
                 </h3>
                 <p className="text-lg-regular text-(--typography-color-primary-100)">
-                  {rupees(stay.rate)} a night plus GST
+                  {stay.features[0]}. Up to {stay.maxGuests} guests, with
+                  breakfast.
                 </p>
               </Link>
             </li>

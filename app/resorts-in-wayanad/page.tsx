@@ -12,7 +12,6 @@ import StayCards from '@/app/components/landing/StayCards';
 import { pageLinks } from '@/app/components/landing/links';
 import { toFaq } from '@/app/components/landing/toFaq';
 import { buildMetadata } from '@/app/lib/metadata';
-import { HIGHEST_RATE, LOWEST_RATE, rupees, withGst } from '@/app/lib/resort';
 import {
   breadcrumbNode,
   faqNode,
@@ -91,7 +90,7 @@ const faq = toFaq([
   ],
   [
     'How much does a resort in Wayanad cost?',
-    `Prices vary a lot by area, season and room. At Chembarathi, rooms are ${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus GST with breakfast, or ${rupees(withGst(LOWEST_RATE))} to ${rupees(withGst(HIGHEST_RATE))} in total. When you compare, check if tax and breakfast are in the price.`,
+    'Prices vary a lot by area, season and room. To compare resorts in Wayanad on price, use the same dates and number of guests, then check if tax, breakfast and extra beds are included and what cancelling costs. At Chembarathi, breakfast is included and GST is extra.',
   ],
   [
     'How many days do you need in Wayanad?',
@@ -154,7 +153,7 @@ export default function ResortsInWayanadPage() {
           rows={[
             [
               'Is tax in the price?',
-              'Ours are shown both ways. GST is 18% on our rooms',
+              'GST is added to our room rate. Ask us for the total',
             ],
             ['Is breakfast included?', 'Yes, in all six stays'],
             [
@@ -214,7 +213,7 @@ export default function ResortsInWayanadPage() {
             <Link href="/honeymoon" className={linkClass}>
               honeymoon resort page
             </Link>{' '}
-            for two-night prices, or go straight to the{' '}
+            to plan a package, or go straight to the{' '}
             <Link href="/stay/private-pool-villa" className={linkClass}>
               private pool villa
             </Link>

@@ -1,13 +1,4 @@
-import {
-  BOOKING_ENGINE_URL,
-  HIGHEST_RATE,
-  LOWEST_RATE,
-  RESORT,
-  STAY_LIST,
-  rupees,
-  withGst,
-  type Stay,
-} from './resort';
+import { BOOKING_ENGINE_URL, RESORT, STAY_LIST, type Stay } from './resort';
 import { SITE_NAME, SITE_URL } from './metadata';
 import type { FaqItemType } from './type';
 
@@ -68,7 +59,6 @@ export const resortNode: Node = {
   checkoutTime: '11:00',
   petsAllowed: false,
   currenciesAccepted: 'INR',
-  priceRange: `${rupees(LOWEST_RATE)} to ${rupees(HIGHEST_RATE)} a night plus 18% GST`,
   amenityFeature: [
     'Infinity pool',
     'Restaurant',
@@ -186,37 +176,20 @@ export function faqNode(path: string, faq?: FaqItemType | null): Node | null {
 }
 
 /**
- * A room with its price. The offer has to sit inside the room, because Google
- * ignores a product that has no price of its own. The price is the total a
- * guest pays, with GST, as shown on the page. Pass `amenities` only where the
- * page lists them.
+ * A room. It is not marked up as a product, because Google needs a price for
+ * that and the pages do not show one. Pass `amenities` only where the page
+ * lists them.
  */
 export function stayNode(stay: Stay, amenities: string[] = []): Node {
   return {
-    '@type': ['HotelRoom', 'Product'],
+    '@type': 'HotelRoom',
     '@id': roomIdFor(stay),
     name: stay.name,
     description: stay.summary,
     url: `${SITE_URL}${stay.path}`,
     image: absolute(stay.image),
-    brand: { '@type': 'Brand', name: SITE_NAME },
     containedInPlace: { '@id': RESORT_ID },
     occupancy: { '@type': 'QuantitativeValue', maxValue: stay.maxGuests },
     amenityFeature: [...stay.features, ...amenities].map(amenity),
-    offers: {
-      '@type': 'Offer',
-      url: BOOKING_ENGINE_URL,
-      price: withGst(stay.rate),
-      priceCurrency: 'INR',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: withGst(stay.rate),
-        priceCurrency: 'INR',
-        unitCode: 'DAY',
-        unitText: 'night',
-        valueAddedTaxIncluded: true,
-      },
-      seller: { '@id': RESORT_ID },
-    },
   };
 }
